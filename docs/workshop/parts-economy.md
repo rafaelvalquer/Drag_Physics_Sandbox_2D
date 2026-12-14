@@ -7,7 +7,7 @@ A rota tenta o próximo evento principal ainda inédito. Após uma derrota, proc
 | Capítulo | Início CR | Final CR | Menor saldo CR | Peças CR | Carros CR | Vitórias da história | Derrotas da história | Livres ganhos / corridos | Prêmios dos livres CR | Carros usados | Concluído |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | chapter-1 | 2300 | 2890 | 20 | 10680 | 0 | 7 | 4 | 14 / 14 | 3970 | vw-gol-gts-1988 | Sim |
-| chapter-2 | 2890 | 23960 | 0 | 88330 | 89000 | 10 | 25 | 102 / 113 | 114400 | vw-saveiro-gl-1994, vw-golf-gti-mk4-2003, bmw-320i-f30-2014, mitsubishi-evo-x-2012 | Sim |
-| chapter-3 | 23960 | 175210 | 310 | 281600 | 295000 | 10 | 6 | 19 / 19 | 166250 | bmw-335i-f30-2013, mercedes-amg-c43-2017, alfa-giulia-qv-2017 | Sim |
+| chapter-2 | 2890 | 22980 | 80 | 85930 | 89000 | 10 | 24 | 102 / 113 | 111120 | vw-saveiro-gl-1994, vw-golf-gti-mk4-2003, bmw-320i-f30-2014, mitsubishi-evo-x-2012 | Sim |
+| chapter-3 | 22980 | 239230 | 30 | 233100 | 295000 | 10 | 6 | 19 / 19 | 182750 | bmw-335i-f30-2013, mercedes-amg-c43-2017, alfa-giulia-qv-2017 | Sim |
 
 Cada compra, o carro a que ela pertence e o valor efetivamente debitado constam no relatório JSON.
