@@ -26,6 +26,8 @@ A validação local aprovou 1.379 testes, 76 cenários em navegador e dois cená
 
 O rotor híbrido D aprovado já está na `main`. O [PR #9](https://github.com/rafaelvalquer/Drag_Physics_Sandbox_2D/pull/9) documenta a reprodução do diagnóstico a 48 kHz, dos níveis de comparação e dos relatórios espectrais em qualidade alta e baixa a 48, 44,1 e 32 kHz. A matriz identifica 164 montagens aceitas e seus perfis de hardware. As 624 renderizações físicas do laboratório ficaram sem saturação e sem amostras não finitas no canal de turbo. Os ensaios por camada e de duas vozes passaram, assim como os 39 testes focados que cobrem física, demais canais, perfis, rotor e interpolação dos snapshots Online. Os WAVs de homologação continuam disponíveis como referência para o modelo D.
 
+O grupo com as campanhas longas atingiu o limite de tempo do runner no PR #9, após 11 testes aprovados. Para separar esses cenários, a matriz final divide a suíte em oito grupos de nove ou dez testes. A enumeração conferiu os 76 cenários exatamente uma vez, com o mesmo limite de tempo e os mesmos critérios por cenário.
+
 - [Revalidação, metodologia e medições de CPU](../audio-turbo/v21/regression.md)
 - [Matriz acústica](../audio-turbo/v21/perfis.json), [leituras espectrais e faixas A/B/C/D](../audio-turbo/v21/README.md)
 
