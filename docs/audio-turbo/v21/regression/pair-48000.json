@@ -1,0 +1,58 @@
+{
+  "builds": [
+    "bmw-320i-f30-2014/stock",
+    "nissan-gtr-r35-2015/stock"
+  ],
+  "rate": 48000,
+  "audioSeconds": 17.1,
+  "rows": [
+    {
+      "quality": "high",
+      "model": "v2",
+      "voiceMsPerAudioSecond": 340.8686842105268,
+      "measurements": [
+        326.0964970760202,
+        340.8686842105268,
+        359.3230467836204
+      ],
+      "nonFinite": 0,
+      "turboPeak": 0.03790369629859924
+    },
+    {
+      "quality": "high",
+      "model": "hybrid",
+      "voiceMsPerAudioSecond": 353.14414619881944,
+      "measurements": [
+        316.4584561403477,
+        353.14414619881944,
+        362.22190058478765
+      ],
+      "nonFinite": 0,
+      "turboPeak": 0.028562260791659355
+    },
+    {
+      "quality": "low",
+      "model": "v2",
+      "voiceMsPerAudioSecond": 207.26483040936748,
+      "measurements": [
+        190.50343274852463,
+        207.26483040936748,
+        208.5007543859747
+      ],
+      "nonFinite": 0,
+      "turboPeak": 0.03522995114326477
+    },
+    {
+      "quality": "low",
+      "model": "hybrid",
+      "voiceMsPerAudioSecond": 201.64959064324583,
+      "measurements": [
+        198.8606315789353,
+        201.64959064324583,
+        218.0802222221837
+      ],
+      "nonFinite": 0,
+      "turboPeak": 0.029812786728143692
+    }
+  ]
+}

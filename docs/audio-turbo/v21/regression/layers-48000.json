@@ -1,0 +1,2340 @@
+[
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "steady",
+    "rms": 0.0056436237202364395,
+    "peak": 0.023155681788921356,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2965.3711418200296,
+    "bands": [
+      0.01752028008231254,
+      0.28627762379941024,
+      0.5754849039987677,
+      0.05692792119918721,
+      0.06378909343572955
+    ],
+    "tonalToNoiseDb": -2.5402553326205273,
+    "dominantHz": 2121.09375,
+    "flatness": 0.0005708868045686715,
+    "aLevelDb": -42.45872159082438,
+    "timing": {
+      "rotor A": {
+        "samples": 2999,
+        "medianNs": 300,
+        "p95Ns": 500
+      },
+      "whoosh": {
+        "samples": 2999,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "flutter": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "dutos": {
+        "samples": 2999,
+        "medianNs": 200,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "spool-sweep",
+    "rms": 0.005890484475155289,
+    "peak": 0.037162940949201584,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2867.065110022303,
+    "bands": [
+      0.01185344059773726,
+      0.20777041536344068,
+      0.6313978860115221,
+      0.1217276714868456,
+      0.027250473946742786
+    ],
+    "tonalToNoiseDb": -1.9741832067799585,
+    "dominantHz": 2484.375,
+    "flatness": 0.0036790262436090402,
+    "aLevelDb": -41.92413877472555,
+    "timing": {
+      "rotor A": {
+        "samples": 5249,
+        "medianNs": 200,
+        "p95Ns": 400
+      },
+      "whoosh": {
+        "samples": 5249,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "dutos": {
+        "samples": 5249,
+        "medianNs": 200,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "gear-shift",
+    "rms": 0.009016022953176236,
+    "peak": 0.07801048457622528,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 4993.40155558223,
+    "bands": [
+      0.009478596338387418,
+      0.1255149406355648,
+      0.44258694314039343,
+      0.2496069026871451,
+      0.17278334096194917
+    ],
+    "tonalToNoiseDb": -263.90550184462046,
+    "dominantHz": 2437.5,
+    "flatness": 0.3499284743371663,
+    "aLevelDb": -38.818107995511,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 300,
+        "p95Ns": 500
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 400
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "tip-out",
+    "rms": 0.006110916887480617,
+    "peak": 0.0767563208937645,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 4968.219887517133,
+    "bands": [
+      0.009354131243866094,
+      0.12872872705413865,
+      0.45686140955183857,
+      0.2415114851469848,
+      0.16351755551988909
+    ],
+    "tonalToNoiseDb": -260.54432421738136,
+    "dominantHz": 2402.34375,
+    "flatness": 0.35509015116999193,
+    "aLevelDb": -42.14998872297997,
+    "timing": {
+      "rotor A": {
+        "samples": 4874,
+        "medianNs": 300,
+        "p95Ns": 600
+      },
+      "whoosh": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 400
+      },
+      "blow-off": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 400
+      },
+      "flutter": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "wastegate": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "dutos": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 400
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "twin",
+    "rms": 0.007267000471701953,
+    "peak": 0.07697039097547531,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 4523.752135555585,
+    "bands": [
+      0.009269601429615304,
+      0.13640724254679018,
+      0.5044423656543057,
+      0.216548773173853,
+      0.13330064705780437
+    ],
+    "tonalToNoiseDb": -11.53940950330073,
+    "dominantHz": 2472.65625,
+    "flatness": 0.29927477930653346,
+    "aLevelDb": -40.474042489884496,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 300,
+        "p95Ns": 500
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "idle",
+    "rms": 0.0000021431629267701207,
+    "peak": 0.000009671142834122293,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 3361.640542043096,
+    "bands": [
+      0.07491834813240893,
+      0.22671908657034132,
+      0.41053217044284157,
+      0.25595706327033674,
+      0.031872647470090124
+    ],
+    "tonalToNoiseDb": -191.38349704163454,
+    "dominantHz": 691.40625,
+    "flatness": 0.0007106170795269347,
+    "aLevelDb": -111.21431226459761,
+    "timing": {
+      "rotor A": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "whoosh": {
+        "samples": 2249,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 2249,
+        "medianNs": 200,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "engine-off",
+    "rms": 0.006149276152593768,
+    "peak": 0.07693720608949661,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 5311.324965801429,
+    "bands": [
+      0.009798251882203445,
+      0.1160310303731193,
+      0.43498581713128665,
+      0.25396094346946824,
+      0.18516426625600463
+    ],
+    "tonalToNoiseDb": -260.56193269893316,
+    "dominantHz": 2296.875,
+    "flatness": 0.39157416822573465,
+    "aLevelDb": -42.23567672322648,
+    "timing": {
+      "rotor A": {
+        "samples": 3749,
+        "medianNs": 200,
+        "p95Ns": 500
+      },
+      "whoosh": {
+        "samples": 3749,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "flutter": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "wastegate": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 3749,
+        "medianNs": 200,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "steady",
+    "rms": 0.005431944628728127,
+    "peak": 0.023619888350367546,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2890.5916789906682,
+    "bands": [
+      0.017587118811277842,
+      0.2965151944290407,
+      0.5864456566819181,
+      0.03994023407237397,
+      0.05951162335762642
+    ],
+    "tonalToNoiseDb": -2.401957963408557,
+    "dominantHz": 2121.09375,
+    "flatness": 0.0002595860387835562,
+    "aLevelDb": -42.73895237645873,
+    "timing": {
+      "rotor A": {
+        "samples": 2999,
+        "medianNs": 300,
+        "p95Ns": 500
+      },
+      "whoosh": {
+        "samples": 2999,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 2999,
+        "medianNs": 200,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "spool-sweep",
+    "rms": 0.005487796527377651,
+    "peak": 0.034235790371894836,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2770.454234804982,
+    "bands": [
+      0.012254085598139427,
+      0.22390795241757003,
+      0.6272560577273074,
+      0.11594668858730042,
+      0.02063509709354325
+    ],
+    "tonalToNoiseDb": -2.5442052942208444,
+    "dominantHz": 2484.375,
+    "flatness": 0.0005203312438175412,
+    "aLevelDb": -42.466866966081184,
+    "timing": {
+      "rotor A": {
+        "samples": 5249,
+        "medianNs": 300,
+        "p95Ns": 500
+      },
+      "whoosh": {
+        "samples": 5249,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 5249,
+        "medianNs": 200,
+        "p95Ns": 400
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "gear-shift",
+    "rms": 0.00783889599794298,
+    "peak": 0.06667134165763855,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 4710.56143962796,
+    "bands": [
+      0.011125069293683513,
+      0.14887514197680315,
+      0.4198399874004013,
+      0.26535392830321625,
+      0.15480554605714905
+    ],
+    "tonalToNoiseDb": -17.02386561548247,
+    "dominantHz": 2449.21875,
+    "flatness": 0.1909580452435488,
+    "aLevelDb": -39.981339228157864,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 300,
+        "p95Ns": 600
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 400
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "tip-out",
+    "rms": 0.005181647614883702,
+    "peak": 0.06140158697962761,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 4682.272057486815,
+    "bands": [
+      0.011506282547698398,
+      0.15680449460105195,
+      0.4169928287691046,
+      0.2680214692765484,
+      0.14667470662145576
+    ],
+    "tonalToNoiseDb": -259.11881840090894,
+    "dominantHz": 2425.78125,
+    "flatness": 0.18422441687447907,
+    "aLevelDb": -43.54418390472543,
+    "timing": {
+      "rotor A": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 500
+      },
+      "whoosh": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "twin",
+    "rms": 0.006203716850926608,
+    "peak": 0.07063780725002289,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 4265.3221281931355,
+    "bands": [
+      0.011149970350087106,
+      0.1641799025268774,
+      0.4681478273134163,
+      0.23985977710817974,
+      0.11666229193115767
+    ],
+    "tonalToNoiseDb": -8.221035286042312,
+    "dominantHz": 2472.65625,
+    "flatness": 0.15343309718376624,
+    "aLevelDb": -41.78947698140533,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 400
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "idle",
+    "rms": 0.0000016077441681195091,
+    "peak": 0.000008668721420690417,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2284.2813300560056,
+    "bands": [
+      0.11855985576469198,
+      0.3602940743026683,
+      0.4331491653445161,
+      0.08082711959407134,
+      0.0071687462849396415
+    ],
+    "tonalToNoiseDb": -188.87634323454645,
+    "dominantHz": 691.40625,
+    "flatness": 0.00023818212694996075,
+    "aLevelDb": -113.73926890210528,
+    "timing": {
+      "rotor A": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "flutter": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "vw-gol-gts-1988/preset:vw-gol-ap-turbo-sandbox",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "engine-off",
+    "rms": 0.005074873798119201,
+    "peak": 0.06158844381570816,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 5104.870552502312,
+    "bands": [
+      0.01261313217867528,
+      0.14237127752975431,
+      0.3745989899448964,
+      0.2961587149619242,
+      0.17425771154972824
+    ],
+    "tonalToNoiseDb": -258.9085729779938,
+    "dominantHz": 2320.3125,
+    "flatness": 0.2092093473628334,
+    "aLevelDb": -43.899357164959596,
+    "timing": {
+      "rotor A": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "whoosh": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "steady",
+    "rms": 0.0034934635378577167,
+    "peak": 0.015453610569238663,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2239.822739394566,
+    "bands": [
+      0.031237680297761545,
+      0.4736382779813525,
+      0.4283407490599323,
+      0.06368060044102752,
+      0.0031023939779288557
+    ],
+    "tonalToNoiseDb": -5.083382261860166,
+    "dominantHz": 2753.90625,
+    "flatness": 0.00006220034861830216,
+    "aLevelDb": -46.54736461327904,
+    "timing": {
+      "rotor A": {
+        "samples": 2999,
+        "medianNs": 200,
+        "p95Ns": 400
+      },
+      "whoosh": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "spool-sweep",
+    "rms": 0.0038070000053915514,
+    "peak": 0.02230965532362461,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2671.5136253659853,
+    "bands": [
+      0.02169191621464985,
+      0.34552629474787694,
+      0.5648239644888328,
+      0.06436557366495413,
+      0.0035920543731102297
+    ],
+    "tonalToNoiseDb": -1.9672068075694127,
+    "dominantHz": 3210.9375,
+    "flatness": 0.0011126501103141458,
+    "aLevelDb": -45.75956765870984,
+    "timing": {
+      "rotor A": {
+        "samples": 5249,
+        "medianNs": 200,
+        "p95Ns": 400
+      },
+      "whoosh": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "dutos": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "gear-shift",
+    "rms": 0.004194282778174418,
+    "peak": 0.01982761360704899,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2483.159870613896,
+    "bands": [
+      0.05426363203181877,
+      0.38195439842096507,
+      0.4963099022439073,
+      0.06386247726753647,
+      0.0035832506454526614
+    ],
+    "tonalToNoiseDb": -5.207568587220408,
+    "dominantHz": 3210.9375,
+    "flatness": 0.0011187366299240421,
+    "aLevelDb": -45.04210235260288,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "tip-out",
+    "rms": 0.0029066563811570604,
+    "peak": 0.020424559712409973,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2505.922594750006,
+    "bands": [
+      0.053509836758974805,
+      0.3658754486764903,
+      0.5151641184885701,
+      0.062027400624875516,
+      0.003394489002605677
+    ],
+    "tonalToNoiseDb": -4.7292038905752385,
+    "dominantHz": 3210.9375,
+    "flatness": 0.0010469105302311813,
+    "aLevelDb": -48.19533318548874,
+    "timing": {
+      "rotor A": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "whoosh": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "twin",
+    "rms": 0.003555663592073729,
+    "peak": 0.020065471529960632,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2542.7065395708723,
+    "bands": [
+      0.04735445406814546,
+      0.3640727842769022,
+      0.5232378713033393,
+      0.06183019459147925,
+      0.0034794909689197066
+    ],
+    "tonalToNoiseDb": -3.148062336571824,
+    "dominantHz": 3210.9375,
+    "flatness": 0.0011021151715608594,
+    "aLevelDb": -46.3970908047002,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "idle",
+    "rms": 0.000001839149503174324,
+    "peak": 0.000008520146366208792,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2409.206433391374,
+    "bands": [
+      0.16586124960020313,
+      0.3972293323722986,
+      0.2466966366155123,
+      0.181296836208001,
+      0.008914678894170186
+    ],
+    "tonalToNoiseDb": -190.071020617749,
+    "dominantHz": 691.40625,
+    "flatness": 0.00014907299260421053,
+    "aLevelDb": -112.95421056920065,
+    "timing": {
+      "rotor A": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "whoosh": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "flutter": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "engine-off",
+    "rms": 0.002523816563898651,
+    "peak": 0.019063686951994896,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2393.0519244160196,
+    "bands": [
+      0.07382027846979138,
+      0.3895632811198186,
+      0.47221968356223604,
+      0.061075296780578596,
+      0.0032538448196559582
+    ],
+    "tonalToNoiseDb": -6.369355573304335,
+    "dominantHz": 3199.21875,
+    "flatness": 0.0009745081973695862,
+    "aLevelDb": -49.48239938333874,
+    "timing": {
+      "rotor A": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "steady",
+    "rms": 0.0035052746719737332,
+    "peak": 0.015325447544455528,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2228.047001325656,
+    "bands": [
+      0.02942704716398687,
+      0.46592414050210884,
+      0.4433609015317368,
+      0.060307489562587226,
+      0.0009801579841982066
+    ],
+    "tonalToNoiseDb": -5.256321555710004,
+    "dominantHz": 2753.90625,
+    "flatness": 0.000026034328542806427,
+    "aLevelDb": -46.47554319028088,
+    "timing": {
+      "rotor A": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "flutter": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "spool-sweep",
+    "rms": 0.0037754962463199403,
+    "peak": 0.021504372358322144,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2647.176595670884,
+    "bands": [
+      0.02023935896583577,
+      0.3403089036971109,
+      0.5793030463066157,
+      0.05906697421554418,
+      0.001081535437504191
+    ],
+    "tonalToNoiseDb": -2.19705712726466,
+    "dominantHz": 3210.9375,
+    "flatness": 0.000029478178066845202,
+    "aLevelDb": -45.76413430526546,
+    "timing": {
+      "rotor A": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "flutter": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "gear-shift",
+    "rms": 0.004168705093398875,
+    "peak": 0.020308976992964745,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2456.3002675822368,
+    "bands": [
+      0.053005703266906595,
+      0.3767898076026636,
+      0.5112596651286859,
+      0.057796492384898875,
+      0.0011218633431255261
+    ],
+    "tonalToNoiseDb": -5.444669185292846,
+    "dominantHz": 3210.9375,
+    "flatness": 0.00003340194457199056,
+    "aLevelDb": -45.0410617667929,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "tip-out",
+    "rms": 0.0028832598797486255,
+    "peak": 0.018997905775904655,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2478.7440635818884,
+    "bands": [
+      0.05256547288921084,
+      0.36202161020182416,
+      0.5273723786490883,
+      0.05696975436756062,
+      0.0010417761892905957
+    ],
+    "tonalToNoiseDb": -5.908981499108467,
+    "dominantHz": 3210.9375,
+    "flatness": 0.00003364141689390606,
+    "aLevelDb": -48.21187573610103,
+    "timing": {
+      "rotor A": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 400
+      },
+      "whoosh": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "twin",
+    "rms": 0.003496484182912165,
+    "peak": 0.02036932297050953,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2510.852381737774,
+    "bands": [
+      0.04700568842912584,
+      0.36469234973372144,
+      0.5285341363728384,
+      0.05866042666616306,
+      0.00108159352404421
+    ],
+    "tonalToNoiseDb": -3.7512375954717605,
+    "dominantHz": 3210.9375,
+    "flatness": 0.000032300266246006916,
+    "aLevelDb": -46.48627427826433,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 400
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "idle",
+    "rms": 0.000001590170989055668,
+    "peak": 0.000008120420716295484,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 1456.044077464433,
+    "bands": [
+      0.20153476286698507,
+      0.5708451330039862,
+      0.20232021852812498,
+      0.024582727076753408,
+      0.0007157063212788701
+    ],
+    "tonalToNoiseDb": -188.79842692772345,
+    "dominantHz": 855.46875,
+    "flatness": 0.00002197916266613767,
+    "aLevelDb": -114.33347463575898,
+    "timing": {
+      "rotor A": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "flutter": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "bmw-320i-f30-2014/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "engine-off",
+    "rms": 0.002509777995890503,
+    "peak": 0.01755089871585369,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2361.052707717155,
+    "bands": [
+      0.07314146291498025,
+      0.387230626390591,
+      0.4818758710316238,
+      0.056649687487668896,
+      0.0010340847204286811
+    ],
+    "tonalToNoiseDb": -8.50334496436062,
+    "dominantHz": 3210.9375,
+    "flatness": 0.0000371892716817873,
+    "aLevelDb": -49.50030062460911,
+    "timing": {
+      "rotor A": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "steady",
+    "rms": 0.0047289068808188655,
+    "peak": 0.022862602025270462,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2394.3102740405734,
+    "bands": [
+      0.026897508254338735,
+      0.4024093077828566,
+      0.48676928504139905,
+      0.07972354044042336,
+      0.004200088858225209
+    ],
+    "tonalToNoiseDb": -4.260616963999459,
+    "dominantHz": 2707.03125,
+    "flatness": 0.000125399158471006,
+    "aLevelDb": -43.85559213205155,
+    "timing": {
+      "rotor A": {
+        "samples": 2999,
+        "medianNs": 200,
+        "p95Ns": 200
+      },
+      "rotor B": {
+        "samples": 2999,
+        "medianNs": 200,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "flutter": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "spool-sweep",
+    "rms": 0.0051972214020239785,
+    "peak": 0.027692105621099472,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2842.4574661715656,
+    "bands": [
+      0.018164247340767218,
+      0.2892864691616931,
+      0.6094924385128334,
+      0.07805513397799796,
+      0.0050015432002799625
+    ],
+    "tonalToNoiseDb": -1.7996366045526726,
+    "dominantHz": 3210.9375,
+    "flatness": 0.0012712865139164107,
+    "aLevelDb": -43.016384914926924,
+    "timing": {
+      "rotor A": {
+        "samples": 5249,
+        "medianNs": 200,
+        "p95Ns": 200
+      },
+      "rotor B": {
+        "samples": 5249,
+        "medianNs": 200,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "flutter": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "gear-shift",
+    "rms": 0.0057648756386183934,
+    "peak": 0.028759276494383812,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2642.0298401926757,
+    "bands": [
+      0.05474176410972685,
+      0.3227531790040057,
+      0.5399514287124686,
+      0.07763136448993252,
+      0.004888350684433363
+    ],
+    "tonalToNoiseDb": -4.882158341471705,
+    "dominantHz": 3210.9375,
+    "flatness": 0.0012920471164451375,
+    "aLevelDb": -42.289996778221585,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 400
+      },
+      "rotor B": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "tip-out",
+    "rms": 0.003944238877678418,
+    "peak": 0.024737713858485222,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2623.2119479048165,
+    "bands": [
+      0.06204891795080341,
+      0.3157212188684707,
+      0.5401001437721847,
+      0.07735260062666682,
+      0.004732056495957915
+    ],
+    "tonalToNoiseDb": -8.082247352130368,
+    "dominantHz": 3199.21875,
+    "flatness": 0.0013368460472170933,
+    "aLevelDb": -45.59347618503799,
+    "timing": {
+      "rotor A": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "rotor B": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "whoosh": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "flutter": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "twin",
+    "rms": 0.004828778465886088,
+    "peak": 0.028043115511536598,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2697.0728007424004,
+    "bands": [
+      0.05033194850610752,
+      0.31445923433388456,
+      0.5486006711592597,
+      0.08164250061442496,
+      0.004933484319189005
+    ],
+    "tonalToNoiseDb": -4.29401066741217,
+    "dominantHz": 3210.9375,
+    "flatness": 0.0013299455930488285,
+    "aLevelDb": -43.76435207431317,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 200
+      },
+      "rotor B": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "idle",
+    "rms": 0.0000018003299369814197,
+    "peak": 0.000008092511052382179,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2962.6490815711622,
+    "bands": [
+      0.1259125192050486,
+      0.29631665027040066,
+      0.3130764600068416,
+      0.24921087715414203,
+      0.01548250034488509
+    ],
+    "tonalToNoiseDb": -189.88356411165006,
+    "dominantHz": 691.40625,
+    "flatness": 0.00025435531353796046,
+    "aLevelDb": -112.96122659480221,
+    "timing": {
+      "rotor A": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "rotor B": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 2249,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 300
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "high",
+    "rate": 48000,
+    "scenario": "engine-off",
+    "rms": 0.003372995968324106,
+    "peak": 0.024069802835583687,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2491.663809393855,
+    "bands": [
+      0.0859474112354642,
+      0.33490496009410703,
+      0.5005494853676938,
+      0.07409889275105887,
+      0.004414761631016311
+    ],
+    "tonalToNoiseDb": -9.06846106643507,
+    "dominantHz": 3152.34375,
+    "flatness": 0.0012509482805611537,
+    "aLevelDb": -46.99508833950988,
+    "timing": {
+      "rotor A": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "rotor B": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "steady",
+    "rms": 0.004724987686134729,
+    "peak": 0.021172482520341873,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2364.3766781905706,
+    "bands": [
+      0.02560527017069306,
+      0.3999712821643273,
+      0.49814792951562953,
+      0.07486833690178948,
+      0.0014069466220275589
+    ],
+    "tonalToNoiseDb": -3.9440612330409275,
+    "dominantHz": 2707.03125,
+    "flatness": 0.000060204856940068136,
+    "aLevelDb": -43.83267105537868,
+    "timing": {
+      "rotor A": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "rotor B": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "flutter": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 2999,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "spool-sweep",
+    "rms": 0.005155138631716296,
+    "peak": 0.030504677444696426,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2803.834301998904,
+    "bands": [
+      0.017099294002576454,
+      0.28504177467116204,
+      0.6252285976386458,
+      0.07111612656384365,
+      0.0015140360881213896
+    ],
+    "tonalToNoiseDb": -1.6658530086581427,
+    "dominantHz": 3210.9375,
+    "flatness": 0.00005131435058265301,
+    "aLevelDb": -43.02712823620116,
+    "timing": {
+      "rotor A": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "rotor B": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "flutter": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 5249,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "gear-shift",
+    "rms": 0.005693164240106362,
+    "peak": 0.0282595232129097,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2600.773685290994,
+    "bands": [
+      0.054307103686846464,
+      0.321802757505659,
+      0.5497399049141617,
+      0.07255029430026701,
+      0.001565517968181515
+    ],
+    "tonalToNoiseDb": -5.313007937303517,
+    "dominantHz": 3210.9375,
+    "flatness": 0.0000627729216014862,
+    "aLevelDb": -42.33126195006185,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "rotor B": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "tip-out",
+    "rms": 0.0039057259030709723,
+    "peak": 0.027078095823526382,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2591.510220811111,
+    "bands": [
+      0.06097351767607609,
+      0.3119249243205435,
+      0.5531675110253653,
+      0.07238186919226439,
+      0.0015070621545494748
+    ],
+    "tonalToNoiseDb": -7.845626660941425,
+    "dominantHz": 3199.21875,
+    "flatness": 0.0000725596650102364,
+    "aLevelDb": -45.58425034453825,
+    "timing": {
+      "rotor A": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "rotor B": {
+        "samples": 4874,
+        "medianNs": 200,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 4874,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "twin",
+    "rms": 0.004757765852547905,
+    "peak": 0.027767594903707504,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2651.095566201355,
+    "bands": [
+      0.04982185513072089,
+      0.3146872464249258,
+      0.5588371540733635,
+      0.07507084976413489,
+      0.0015501874072830634
+    ],
+    "tonalToNoiseDb": -4.067666160513179,
+    "dominantHz": 3210.9375,
+    "flatness": 0.00006134823382414197,
+    "aLevelDb": -43.82033184675997,
+    "timing": {
+      "rotor A": {
+        "samples": 4499,
+        "medianNs": 200,
+        "p95Ns": 300
+      },
+      "rotor B": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "whoosh": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "flutter": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 4499,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "idle",
+    "rms": 0.0000013923249236780832,
+    "peak": 0.000007330048447329318,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 1649.812207965791,
+    "bands": [
+      0.18661199482217283,
+      0.5097088776035179,
+      0.2649327991226872,
+      0.03726686852113857,
+      0.0014780786480413418
+    ],
+    "tonalToNoiseDb": -187.6395000669194,
+    "dominantHz": 855.46875,
+    "flatness": 0.00004346623971485195,
+    "aLevelDb": -115.37578907378426,
+    "timing": {
+      "rotor A": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "rotor B": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "whoosh": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "blow-off": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "flutter": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "wastegate": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 100
+      },
+      "dutos": {
+        "samples": 2249,
+        "medianNs": 100,
+        "p95Ns": 200
+      }
+    }
+  },
+  {
+    "id": "nissan-gtr-r35-2015/stock",
+    "quality": "low",
+    "rate": 48000,
+    "scenario": "engine-off",
+    "rms": 0.003383993701408875,
+    "peak": 0.024973232299089432,
+    "clipped": 0,
+    "nonFinite": 0,
+    "centroidHz": 2471.2782666212443,
+    "bands": [
+      0.08363036327361045,
+      0.3260725421196045,
+      0.5214790290246031,
+      0.06719394348832046,
+      0.0015407735122316703
+    ],
+    "tonalToNoiseDb": -10.229487583516072,
+    "dominantHz": 3187.5,
+    "flatness": 0.00007931865569821763,
+    "aLevelDb": -46.90147934044884,
+    "timing": {
+      "rotor A": {
+        "samples": 3749,
+        "medianNs": 200,
+        "p95Ns": 400
+      },
+      "rotor B": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "whoosh": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 300
+      },
+      "blow-off": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 400
+      },
+      "flutter": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "wastegate": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 200
+      },
+      "dutos": {
+        "samples": 3749,
+        "medianNs": 100,
+        "p95Ns": 300
+      }
+    }
+  }
+]
