@@ -36,6 +36,7 @@ de preparação.
 - [Cenário adicional a 32 kHz](report-32000.json)
 - [Diagnóstico isolado dos três carros a 48 kHz](diagnostico-48000.json)
 - [Matriz de perfis e de hardware](perfis.json)
+- [Revalidação física, acústica e de custo do rotor híbrido](regression.md)
 
 As janelas de análise acompanham rotação do motor, rotação de cada rotor, pressão,
 acelerador e aceleração do rotor. A energia é quadrática, a largura contém os 90%
