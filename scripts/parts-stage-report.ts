@@ -47,7 +47,8 @@ const delta = (before: number, after: number): string => Number.isFinite(after -
 const restrictionDelta = (before: number | null, after: number | null): string =>
   before !== null && after !== null ? delta(before, after) : '—';
 const metrics = [
-  'Δ cv', 'Δ N·m', 'Δ torque por faixa N·m', 'Δ 0–100 s', 'Δ ¼ milha s', ...(extendedSplits ? ['100–200 s antes → depois'] : []),
+  'Δ cv', 'Δ N·m', 'Δ torque por faixa N·m', 'Δ 0–100 s', 'Δ ¼ milha s',
+  ...(extendedSplits ? ['100–200 s antes → depois', 'Δ ⅛ milha s', 'Δ 1 km s'] : []),
   'Δ admissão kPa', 'Δ escape kPa', 'Δ borboleta ms', 'Δ combustível g/s',
   'Δ giro seguro rpm', 'Δ inércia kg·m²', 'Δ duração da queima °', 'Δ perda por detonação p.p.',
   'Δ temperatura da carga no alvo °C', 'Δ limite da wastegate bar', 'Δ resposta do turbo s', 'Pressão admissível bar',
@@ -63,8 +64,8 @@ const metrics = [
 const markdown = [
   '# Progressão de estágios da oficina',
   '',
-  `Comparações adjacentes na pista de testes a ${WORKSHOP_DISTANCE_M.toFixed(3)} m. Os estágios usam o mesmo conjunto de apoio. A série legada de ECU mede os pacotes completos com as peças exigidas em cada nível. Estágios ausentes ou montagens inválidas ficam explícitos.`,
-  ...(extendedSplits ? [`A coluna de 100–200 km/h usa até ${WORKSHOP_ACCELERATION_LIMIT_S} s simulados desde a largada. “—” indica que a montagem não alcançou 200 km/h nesse prazo.`] : []),
+  `Comparações adjacentes na pista de testes a ${WORKSHOP_DISTANCE_M.toFixed(3)} m. Os estágios usam o mesmo conjunto de apoio. Os mapas de conversão usam o mesmo kit turbo Stage 3 em todos os pares. Estágios ausentes ou montagens inválidas ficam explícitos.`,
+  ...(extendedSplits ? [`As parciais usam até ${WORKSHOP_ACCELERATION_LIMIT_S} s simulados desde a largada. “—” indica uma medição indisponível ou uma marca que a montagem não atingiu nesse prazo.`] : []),
   '',
   `| Carro | Família | Grupo | Antes | Depois | ${metrics.join(' | ')} | Resultado |`,
   `|---|---|---|---|---|${metrics.map(() => '---:').join('|')}|---|`,
@@ -80,7 +81,11 @@ for (const row of rows) {
       m.torqueBands.map((band) => delta(band.beforeNm, band.afterNm)).join(' / '),
       delta(m.t100Before, m.t100After),
       delta(m.etBefore, m.etAfter),
-      ...(extendedSplits ? [`${m.hundredTo200BeforeS?.toFixed(3) ?? '—'} → ${m.hundredTo200AfterS?.toFixed(3) ?? '—'}`] : []),
+      ...(extendedSplits ? [
+        `${m.hundredTo200BeforeS?.toFixed(3) ?? '—'} → ${m.hundredTo200AfterS?.toFixed(3) ?? '—'}`,
+        restrictionDelta(m.eighthBeforeS, m.eighthAfterS),
+        restrictionDelta(m.kilometerBeforeS, m.kilometerAfterS),
+      ] : []),
       restrictionDelta(m.intakeRestrictionBeforeKPa, m.intakeRestrictionAfterKPa),
       restrictionDelta(m.exhaustRestrictionBeforeKPa, m.exhaustRestrictionAfterKPa),
       delta(1000 * m.throttleBeforeS, 1000 * m.throttleAfterS),

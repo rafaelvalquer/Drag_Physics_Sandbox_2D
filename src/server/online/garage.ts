@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 import type postgres from 'postgres';
+import { carToAcousticConfig } from '../../audio/dsp/AcousticConfig';
+import { turboProfileOf } from '../../audio/dsp/turbo/TurboAcoustics';
 import { findCampaignCar } from '../../data/cars/campaign';
 import { resolveBuild, type ResolverVersion } from '../../game/career/tuning/BuildResolver';
 import type { BuildTune } from '../../game/career/tuning/buildCommon';
@@ -8,10 +10,10 @@ import { CATEGORY_ORDER, findPart } from '../../game/career/tuning/parts';
 import { careerResolverVersion } from '../../game/career/tuning/resolverVersion';
 import { failureSpecFor, reconcileTune, validateTune } from '../../game/career/tuning/TuningCapabilities';
 import { ONLINE_MARKET } from '../../game/online/catalog';
-import type { GarageRequest, Onboarding } from '../../game/online/contracts';
+import { ONLINE_SIMULATION_VERSION, type GarageRequest, type Onboarding } from '../../game/online/contracts';
 import { ONLINE_STARTERS } from '../../game/online/demoCatalog';
 import { ONLINE_MAX_GARAGE, ONLINE_TERMS_VERSION } from '../../game/online/economy';
-import { PREPARATION_TREES } from '../../game/online/preparation';
+import { ONLINE_CATALOG_VERSION, PREPARATION_TREES } from '../../game/online/preparation';
 import { onlineWorkshopTree, replaceOnlinePart, restoreOnlineSlots } from '../../game/online/workshopBuild';
 import type { OnlineIdentity } from './auth';
 import { OnlineError } from './OnlineError';
@@ -128,7 +130,21 @@ export class OnlineGarage {
     const { base, result } = buildFor(car);
     const config = structuredClone(result.car);
     if (car.paint) config.visual.color = car.paint;
-    return { carId: car.id, revision: car.build_revision, car: config, name: profile.nickname, failureSpec: failureSpecFor(base, car.parts, car.build_version) };
+    const turbo = turboProfileOf(carToAcousticConfig(config));
+    return {
+      carId: car.id,
+      revision: car.build_revision,
+      car: config,
+      name: profile.nickname,
+      failureSpec: failureSpecFor(base, car.parts, car.build_version),
+      versions: {
+        catalog: ONLINE_CATALOG_VERSION,
+        simulation: ONLINE_SIMULATION_VERSION,
+        resolver: result.version,
+        preparationTree: car.tree_version,
+        turboProfile: turbo ? { id: turbo.baseId, version: turbo.version } : null,
+      },
+    };
   }
 
   async apply(user: string, request: GarageRequest, active: () => boolean): Promise<{ carId: string }> {

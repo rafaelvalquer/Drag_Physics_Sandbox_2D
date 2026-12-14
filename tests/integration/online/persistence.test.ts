@@ -8,10 +8,11 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import { TRACKS } from '../../../src/data/tracks';
 import { AuthoritativeRace } from '../../../src/game/online/AuthoritativeRace';
-import { COMPETITIVE_ROOM, type OnlineGearUpdate, type OnlineLoadingState, type OnlineLobbyState, type OnlineRaceSnapshot, type RaceInput } from '../../../src/game/online/contracts';
+import { COMPETITIVE_ROOM, ONLINE_SIMULATION_VERSION, type OnlineGearUpdate, type OnlineLoadingState, type OnlineLobbyState, type OnlineRaceSnapshot, type RaceInput } from '../../../src/game/online/contracts';
 import { ONLINE_STARTERS } from '../../../src/game/online/demoCatalog';
 import { findPart } from '../../../src/game/career/tuning/parts';
-import { PREPARATION_TREES } from '../../../src/game/online/preparation';
+import { ONLINE_CATALOG_VERSION, PREPARATION_TREES } from '../../../src/game/online/preparation';
+import { TURBO_PROFILE_VERSION } from '../../../src/audio/dsp/turbo/TurboAcousticProfiles';
 import { createAuthenticator } from '../../../src/server/online/auth';
 import { competitiveRaceRoom } from '../../../src/server/online/CompetitiveRaceRoom';
 import { OnlineGarage, savePreparationCatalog } from '../../../src/server/online/garage';
@@ -191,6 +192,15 @@ it('compra, instala conjuntos e restaura de forma atômica na oficina online', a
   expect(await sql`select amount from online_currency_ledger where user_id = ${owner} and idempotency_key = ${id}`)
     .toEqual([{ amount: -findPart(kit)!.price }]);
 
+  const matchId = randomUUID();
+  const [raceBuild, rivalBuild] = await matches.start(matchId, TRACKS[0]!.id, 1, [owner, other], [carId, undefined]);
+  expect(raceBuild.versions).toEqual({
+    catalog: ONLINE_CATALOG_VERSION, simulation: ONLINE_SIMULATION_VERSION, resolver: prepared.cars[0]!.build_version,
+    preparationTree: prepared.cars[0]!.tree_version, turboProfile: { id: 'classic-small-turbo', version: TURBO_PROFILE_VERSION },
+  });
+  expect(rivalBuild.versions.turboProfile).toBeNull();
+  await matches.recoverInterrupted();
+
   await expect(apply(owner, { kind: 'restoreStock', scope: 'slot', slotId: 'clutch', carId, buildRevision: 2 })).rejects.toThrow(/embreagem/i);
   expect(await refresh()).toEqual(prepared);
   await apply(owner, { kind: 'restoreStock', scope: 'slots', slotIds: ['clutch', 'turbo'], carId, buildRevision: 2 });
@@ -201,6 +211,11 @@ it('compra, instala conjuntos e restaura de forma atômica na oficina online', a
   expect(restored.inventory).toEqual(expect.arrayContaining([kit, clutch].map((part_id) => expect.objectContaining({ part_id, quantity: 1 }))));
   await apply(owner, { kind: 'restoreStock', scope: 'all', carId, buildRevision: 3 });
   expect((await refresh()).cars[0]).toMatchObject({ parts: [], build_revision: 4 });
+  expect((await garage.raceBuild(sql, owner, carId)).versions.turboProfile).toBeNull();
+  const [archived] = await sql<{ build_snapshot: RaceBuild }[]>`
+    select build_snapshot from online_match_players where match_id = ${matchId} and car_id = ${carId}`;
+  expect(archived?.build_snapshot).toMatchObject({ revision: 2, versions: raceBuild.versions });
+  expect(archived?.build_snapshot.car.engine.induction).toBe('turbo');
 });
 
 it('liquida uma corrida realmente empatada uma única vez', async () => {

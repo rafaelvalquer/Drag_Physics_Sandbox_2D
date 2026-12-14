@@ -6,10 +6,11 @@ import { TRACKS } from '../src/data/tracks/index';
 import { ALL_RIVALS } from '../src/game/career/CareerEvents';
 import { rivalBuild } from '../src/game/career/RivalBuildFactory';
 import { runAccelerationTest } from '../src/game/race/accelerationTest';
+import { RACE_DISTANCES } from '../src/game/race/RaceController';
 import { resolveBuild, type BuildResult } from '../src/game/career/tuning/BuildResolver';
 import { familyOf, transmissionKindOf } from '../src/game/career/tuning/BuildResolverV2';
 import { WORKSHOP_SLOTS, workshopSlotExclusion } from '../src/game/career/tuning/partCoverage';
-import { auditPartGain, WORKSHOP_ACCELERATION_LIMIT_S, WORKSHOP_DISTANCE_M } from '../src/game/career/tuning/partGain';
+import { auditPartGain, WORKSHOP_ACCELERATION_LIMIT_S, WORKSHOP_DISTANCE_M, WORKSHOP_EXTENDED_DISTANCES_M } from '../src/game/career/tuning/partGain';
 import { ALL_PARTS } from '../src/game/career/tuning/parts';
 import { physicalSlotOf, progressionOf } from '../src/game/career/tuning/partProgression';
 import { careerResolverVersion } from '../src/game/career/tuning/resolverVersion';
@@ -23,7 +24,7 @@ const leagueIds = new Set(CHAPTER2_CARS.map((car) => car.id));
 
 function baseline(build: Extract<BuildResult, { ok: true }>) {
   const run = runAccelerationTest(build.car, track, {
-    speedsKmh: [100, 200], distancesM: [WORKSHOP_DISTANCE_M],
+    speedsKmh: [100, 200], distancesM: extendedSplits ? WORKSHOP_EXTENDED_DISTANCES_M : [WORKSHOP_DISTANCE_M],
     maxS: WORKSHOP_ACCELERATION_LIMIT_S, stopAtLastSplit: true,
   });
   const t100 = run.speedTimes.get(100) ?? null;
@@ -32,7 +33,9 @@ function baseline(build: Extract<BuildResult, { ok: true }>) {
     resolver: build.version,
     powerCv: build.peakPowerCv,
     torqueNm: build.peakTorqueNm,
+    eighthS: run.distanceTimes.get(RACE_DISTANCES.eighth.m) ?? null,
     quarterS: run.distanceTimes.get(WORKSHOP_DISTANCE_M) ?? null,
+    kilometerS: run.distanceTimes.get(RACE_DISTANCES.km.m) ?? null,
     zeroTo100S: t100,
     hundredTo200S: t100 !== null && t200 !== null ? t200 - t100 : null,
   };
@@ -84,14 +87,15 @@ const lines = [
   '',
   `Distância oficial de ${WORKSHOP_DISTANCE_M.toFixed(3)} m, pista de testes e piloto avançado. Os pares de estágios são medidos separadamente no relatório de progressão.`,
   '',
-  '| Carro | Cap. | Família | Resolver | cv | N·m | ¼ milha (s) | 0–100 (s) | 100–200 (s) | Categorias cobertas/aplicáveis | Compatíveis | Builds válidos¹ | Sem efeito | Sem ganho² |',
-  '|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+  `| Carro | Cap. | Família | Resolver | cv | N·m |${extendedSplits ? ' ⅛ milha (s) |' : ''} ¼ milha (s) |${extendedSplits ? ' 1 km (s) |' : ''} 0–100 (s) | 100–200 (s) | Categorias cobertas/aplicáveis | Compatíveis | Builds válidos¹ | Sem efeito | Sem ganho² |`,
+  `|---|---:|---|---:|---:|---:|${extendedSplits ? '---:|' : ''}---:|${extendedSplits ? '---:|' : ''}---:|---:|---:|---:|---:|---:|---:|`,
 ];
 for (const car of cars) {
   const applicable = car.categories.filter((category) => category.applicable);
   const count = (...statuses: string[]): number => car.parts.filter((part) => statuses.includes(part.status)).length;
   const f = car.factory;
-  lines.push(`| ${car.name} | ${car.chapter} | ${car.family} | ${f.resolver} | ${value(f.powerCv)} | ${value(f.torqueNm)} | ${value(f.quarterS)} | ${value(f.zeroTo100S)} | ${value(f.hundredTo200S)} | ${applicable.filter((category) => category.compatibleOptions).length}/${applicable.length} | ${car.parts.length - count('incompatible')} | ${count('gain', 'no-gain', 'no-effect', 'simulation-failed')} | ${count('no-effect')} | ${count('no-effect', 'no-gain')} |`);
+  const splits = extendedSplits ? [f.eighthS, f.quarterS, f.kilometerS] : [f.quarterS];
+  lines.push(`| ${car.name} | ${car.chapter} | ${car.family} | ${f.resolver} | ${value(f.powerCv)} | ${value(f.torqueNm)} | ${splits.map(value).join(' | ')} | ${value(f.zeroTo100S)} | ${value(f.hundredTo200S)} | ${applicable.filter((category) => category.compatibleOptions).length}/${applicable.length} | ${car.parts.length - count('incompatible')} | ${count('gain', 'no-gain', 'no-effect', 'simulation-failed')} | ${count('no-effect')} | ${count('no-effect', 'no-gain')} |`);
 }
 lines.push('', '¹ Inclui builds válidos cuja simulação falhou. ² Conta pares medidos, incluindo peças sem efeito. O JSON discrimina bloqueios por dependência, builds inválidos e falhas de simulação.', '');
 for (const car of cars) {
