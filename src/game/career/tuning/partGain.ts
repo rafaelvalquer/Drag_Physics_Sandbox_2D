@@ -74,6 +74,10 @@ export interface PartGain {
   t100After: number;
   hundredTo200BeforeS: number | null;
   hundredTo200AfterS: number | null;
+  eighthBeforeS: number | null;
+  eighthAfterS: number | null;
+  kilometerBeforeS: number | null;
+  kilometerAfterS: number | null;
   clutchBeforeNm: number;
   clutchAfterNm: number;
   couplingBeforeNm: number | null;
@@ -92,6 +96,7 @@ export interface PartGain {
 }
 
 export const WORKSHOP_DISTANCE_M = RACE_DISTANCES.quarter.m;
+export const WORKSHOP_EXTENDED_DISTANCES_M = [RACE_DISTANCES.eighth.m, WORKSHOP_DISTANCE_M, RACE_DISTANCES.km.m] as const;
 
 export type PartAudit =
   | { status: 'incompatible' | 'dependency-blocked' | 'invalid-build' | 'simulation-failed'; reasons: string[] }
@@ -142,6 +147,8 @@ interface AccelerationMeasurement {
   et: number;
   t100: number;
   hundredTo200S: number | null;
+  eighthS: number | null;
+  kilometerS: number | null;
 }
 
 export const WORKSHOP_ACCELERATION_LIMIT_S = 45;
@@ -154,7 +161,7 @@ function measure(key: string, car: CarConfig, track: TrackConfig, extendedSplits
   if (hit) return hit;
   const r = runAccelerationTest(car, track, {
     speedsKmh: extendedSplits ? [100, 200] : [100],
-    distancesM: [WORKSHOP_DISTANCE_M],
+    distancesM: extendedSplits ? WORKSHOP_EXTENDED_DISTANCES_M : [WORKSHOP_DISTANCE_M],
     maxS: WORKSHOP_ACCELERATION_LIMIT_S,
     stopAtLastSplit: true,
   });
@@ -164,6 +171,8 @@ function measure(key: string, car: CarConfig, track: TrackConfig, extendedSplits
     et: r.distanceTimes.get(WORKSHOP_DISTANCE_M) ?? Infinity,
     t100,
     hundredTo200S: t200 != null && Number.isFinite(t100) ? t200 - t100 : null,
+    eighthS: r.distanceTimes.get(RACE_DISTANCES.eighth.m) ?? null,
+    kilometerS: r.distanceTimes.get(RACE_DISTANCES.km.m) ?? null,
   };
   cache.set(cacheKey, m);
   return m;
@@ -246,6 +255,10 @@ function compareBuilds(base: ValidBuild, after: ValidBuild, part: PartDef, conte
     t100After: b.t100,
     hundredTo200BeforeS: a.hundredTo200S,
     hundredTo200AfterS: b.hundredTo200S,
+    eighthBeforeS: a.eighthS,
+    eighthAfterS: b.eighthS,
+    kilometerBeforeS: a.kilometerS,
+    kilometerAfterS: b.kilometerS,
     clutchBeforeNm: base.car.transmission.clutch.maxTorqueNm,
     clutchAfterNm: after.car.transmission.clutch.maxTorqueNm,
     couplingBeforeNm: base.car.awd?.centerCouplingNm ?? null,
@@ -494,6 +507,12 @@ function rawAuditContexts(car: CarConfig, part: PartDef): readonly string[][] {
   if (car.engine.family === 'mercedes-m276' && (group === 'tire-compound' || group === 'tire-width'))
     return [['at-upgrade']];
   if ('conversion' in part && part.conversion) return [conversionSupport(car)];
+  if (part.category === 'ecu' && part.conversionTier) {
+    // Compare all maps on one compatible kit that satisfies every stage in the sequence.
+    const kit = MODERN_CONVERSION_PARTS.find((candidate) =>
+      candidate.category === 'turbo' && candidate.progression?.tier === 3 && !incompatibility(car, candidate));
+    return kit ? [[...conversionSupport(car), kit.id]] : [];
+  }
   if (part.category === 'ecu' && part.fuelTargetScale !== undefined) {
     const family = familyOf(car);
     return [[
