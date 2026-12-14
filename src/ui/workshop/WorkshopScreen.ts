@@ -1,11 +1,16 @@
 import type { InstallPlan } from '../../game/career/tuning/ProjectRequirements';
+import type { BuildResult } from '../../game/career/tuning/BuildResolver';
 import { familyOf } from '../../game/career/tuning/BuildResolverV2';
 import { progressionOf } from '../../game/career/tuning/partProgression';
 import { findPart } from '../../game/career/tuning/parts';
 import { h } from '../dom';
 import type { WorkshopSnapshot } from './WorkshopAdapter';
-import type { PartPreview } from './WorkshopPreviewModel';
 import { workshopTorqueBand } from './WorkshopComparisonPanel';
+import type { CarConfig } from '../../data/schema';
+import { friendlyIssue } from './WorkshopCopy';
+import { metricOutcome } from './WorkshopMetricView';
+import { compareBuildRevLimit, compareReading, formatReading, workshopThermalBench,
+  WORKSHOP_METRICS as M, type MetricComparison, type MetricDefinition } from './WorkshopMetrics';
 
 export const workshopCredits = (n: number): string => `${n.toLocaleString('pt-BR')} CR`;
 const number = (n: number, decimals = 0): string => n.toLocaleString('pt-BR', { maximumFractionDigits: decimals });
@@ -31,44 +36,52 @@ export function paintWorkshopHeader(root: HTMLElement, s: WorkshopSnapshot, turb
   );
 }
 
-export function paintWorkshopPerformance(root: HTMLElement, p: PartPreview): void {
-  if (!p.before.ok) { root.replaceChildren(); return; }
-  const before = p.before;
-  const after = p.after.ok && p.state !== 'original' ? p.after : before;
-  const c = after.car;
-  const slot = p.category;
-  const rows: [string, number, number, string, number][] = [
-    ['Potência', before.peakPowerCv, after.peakPowerCv, 'cv', 1],
-    ['Torque', before.peakTorqueNm, after.peakTorqueNm, 'N·m', 1],
-    ['Peso', before.car.massKg, c.massKg, 'kg', 0],
-  ];
-  if (c.engine.turbo || before.car.engine.turbo) rows.push(['Pressão máxima', before.car.engine.turbo?.maxBoostBar ?? 0, c.engine.turbo?.maxBoostBar ?? 0, 'bar', 2]);
-  const labels: HTMLElement[] = [];
-  if (slot.startsWith('turbo') && c.engine.turbo && before.car.engine.turbo)
-    rows.push(['Enchimento', before.car.engine.turbo.spoolTimeS * 1000, c.engine.turbo.spoolTimeS * 1000, 'ms', 0]);
+export function paintWorkshopPerformance(root: HTMLElement, before: BuildResult, hypothetical: BuildResult, slot = '', base?: CarConfig): void {
+  const reason = (errors: string[]) => h('p', { class: 'uw-performance-reason', 'data-testid': 'ws-performance-reason' },
+    errors.map((error) => friendlyIssue(error).friendly).join(' · '));
+  if (!before.ok) { root.replaceChildren(reason(before.errors)); return; }
+  const after = hypothetical.ok ? hypothetical : null;
+  const c = after?.car;
+  const items: HTMLElement[] = [];
+  function add(m: MetricDefinition, cmp: MetricComparison, label = m.label) {
+    items.push(h('div', { class: 'ws-metric uw-metric-comparison', 'data-metric': m.label },
+      h('small', {}, label),
+      h('div', { class: 'wv-metric-line' }, h('span', { class: 'wv-metric-before' }, formatReading(m, cmp.before)),
+        h('span', { 'aria-hidden': 'true', class: 'wv-metric-arrow' }, '→'), metricOutcome(m, cmp))));
+  }
+  const values = (m: MetricDefinition, a?: number, b?: number, label?: string) => add(m, compareReading(m, a, b), label);
+  values(M.power, before.peakPowerCv, after?.peakPowerCv);
+  values(M.torque, before.peakTorqueNm, after?.peakTorqueNm);
+  values(M.mass, before.car.massKg, c?.massKg, 'Peso');
+  if (c?.engine.turbo || before.car.engine.turbo)
+    values(M.boost, before.car.engine.turbo?.maxBoostBar ?? 0, c ? c.engine.turbo?.maxBoostBar ?? 0 : undefined);
+  if (slot.startsWith('turbo') && c?.engine.turbo && before.car.engine.turbo)
+    values(M.spool, before.car.engine.turbo.spoolTimeS * 1000, c.engine.turbo.spoolTimeS * 1000, 'Enchimento');
   if (slot.startsWith('tires')) {
-    rows.push(['Aderência', before.car.tires.muPeak, c.tires.muPeak, '', 2]);
+    values(M.grip, before.car.tires.muPeak, c?.tires.muPeak, 'Aderência');
     const compound = { stock: 'Original', sport: 'Esportivo', semiSlick: 'Semi-slick', slick: 'Slick' };
-    labels.push(metric('Composto', compound[c.visual.mods?.tyre ?? 'stock']));
+    if (c) items.push(metric('Composto', compound[c.visual.mods?.tyre ?? 'stock']));
   }
   if (['clutch', 'differential', 'gearbox', 'transmission-gearbox', 'awd'].includes(slot)) {
-    rows.push(['Capacidade', before.car.transmission.clutch.maxTorqueNm, c.transmission.clutch.maxTorqueNm, 'N·m', 0],
-      ['Relação final', before.car.transmission.finalDrive, c.transmission.finalDrive, '', 2]);
-    if (before.car.transmission.powershift && c.transmission.powershift)
-      rows.push(['Fase de torque da troca', before.car.transmission.powershift.torquePhaseS * 1000, c.transmission.powershift.torquePhaseS * 1000, 'ms', 0]);
+    values(M.clutch, before.car.transmission.clutch.maxTorqueNm, c?.transmission.clutch.maxTorqueNm, 'Capacidade');
+    values(M.finalDrive, before.car.transmission.finalDrive, c?.transmission.finalDrive);
+    if (before.car.transmission.powershift && c?.transmission.powershift)
+      values(M.shift, before.car.transmission.powershift.torquePhaseS * 1000, c.transmission.powershift.torquePhaseS * 1000);
   }
-  if (slot === 'camshaft' || slot.startsWith('engine-') || slot === 'cylinder-head' || slot === 'pistons') {
-    rows.push(['Corte', before.car.engine.revLimitRpm, c.engine.revLimitRpm, 'rpm', 0]);
-    const [lo, hi] = workshopTorqueBand(after);
-    labels.push(metric('Faixa útil', `${number(lo)}–${number(hi)} rpm`));
+  if (slot === 'camshaft' || slot.startsWith('engine-') || slot === 'cylinder-head' || slot === 'pistons' ||
+      (c && before.car.engine.revLimitRpm !== c.engine.revLimitRpm)) {
+    add(M.rev, compareBuildRevLimit(base, before, after));
+    if (after) {
+      const [lo, hi] = workshopTorqueBand(after);
+      items.push(metric('Faixa útil', `${number(lo)}–${number(hi)} rpm`));
+    }
   }
-  if ((slot.startsWith('cooling') || slot.includes('intercooler')) &&
-    before.chargeTemperatureAtTargetK !== undefined && after.chargeTemperatureAtTargetK !== undefined)
-    rows.push(['Temp. calculada da carga', before.chargeTemperatureAtTargetK - 273.15, after.chargeTemperatureAtTargetK - 273.15, '°C', 1]);
-  root.replaceChildren(...rows.map(([name, a, b, unit, decimals]) => {
-    const value = (n: number) => `${number(n, decimals)}${unit ? ` ${unit}` : ''}`;
-    return metric(name, Math.round(a * 10 ** decimals) === Math.round(b * 10 ** decimals) ? value(a) : `${value(a)} → ${value(b)}`);
-  }), ...labels);
+  if (slot.includes('intercooler') && before.chargeTemperatureAtTargetK !== undefined && after?.chargeTemperatureAtTargetK !== undefined)
+    values(M.charge, before.chargeTemperatureAtTargetK - 273.15, after.chargeTemperatureAtTargetK - 273.15, 'Temp. calculada da carga');
+  const thermal = workshopThermalBench(before, after, slot);
+  if (thermal) add(thermal.definition, thermal.comparison);
+  if (!hypothetical.ok) items.push(reason(hypothetical.errors));
+  root.replaceChildren(...items);
 }
 
 export function showWorkshopConfirmation(title: string, lines: HTMLElement[], confirm: () => void, bundle = false): HTMLDialogElement {
