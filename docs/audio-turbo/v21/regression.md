@@ -1,6 +1,6 @@
 # Revalidação do Turbo Acoustics 2.1
 
-O rotor híbrido (D) aprovado continua como modelo do jogo. A regeneração a 48 kHz reproduziu a tabela de níveis, a matriz de 164 combinações, o diagnóstico e os resultados espectrais, incluindo pressão e rotação física. Os tempos de CPU são medidos a cada execução. Os [WAVs A/B/C/D já homologados](README.md#comparação-para-homologação) permanecem como referência.
+O rotor híbrido (D) aprovado continua como modelo do jogo. A regeneração reproduziu a tabela de níveis, a matriz de 164 combinações, o diagnóstico a 48 kHz e os resultados espectrais nas três taxas, incluindo pressão e rotação física. Os tempos de CPU variam a cada execução. Os [WAVs A/B/C/D já homologados](README.md#comparação-para-homologação) permanecem como referência.
 
 ## Condução física e assinatura de hardware
 
