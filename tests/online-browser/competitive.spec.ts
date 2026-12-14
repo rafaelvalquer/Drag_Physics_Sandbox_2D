@@ -254,8 +254,23 @@ test('oficina compartilhada confirma PP, compra, conjunto e restauração pelo s
     await page.getByTestId('ws-confirm-accept').click();
     await expect(workshop.getByTestId('ws-unlock')).toHaveCount(0);
   };
+  const previewWrites: string[] = [];
+  const recordGarageWrite = (request: import('@playwright/test').Request) => {
+    if (request.method() !== 'GET' && new URL(request.url()).pathname === '/v1/garage') previewWrites.push(request.method());
+  };
+  page.on('request', recordGarageWrite);
   await choose('turbo', 'turbo', 'turbo-basic');
   await expect(workshop.getByTestId('ws-part-turbo-basic')).toHaveAttribute('data-state', 'locked');
+  const performance = workshop.getByTestId('ws-performance');
+  const boost = performance.locator('[data-metric="Pressão máxima"] .wv-metric-outcome');
+  await expect(boost).toHaveAttribute('data-state', 'informational');
+  await expect(boost.locator('.wv-metric-final')).toHaveCSS('color', 'rgb(229, 173, 95)');
+  await expect(boost.locator('.wv-metric-delta')).toContainText('ⓘ +0,6 bar');
+  await expect(performance.locator('progress, meter, [role="progressbar"], input[type="range"]')).toHaveCount(0);
+  await performance.scrollIntoViewIfNeeded();
+  await shot('comparator-05-online-pressao');
+  page.off('request', recordGarageWrite);
+  expect(previewWrites).toEqual([]);
   await shot('01-desbloqueio');
   await unlock();
   await expect(workshop.getByTestId('ws-part-turbo-basic')).toHaveAttribute('aria-pressed', 'true');

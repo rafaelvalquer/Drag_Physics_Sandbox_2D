@@ -194,6 +194,96 @@ test('V25-V30 comparação com números reais, estimativas rotuladas e detalhes 
   await expect(adv).toContainText('Faixa útil (90 % do torque)');
 });
 
+const COLORS = { improvement: 'rgb(121, 213, 162)', regression: 'rgb(228, 119, 119)',
+  unchanged: 'rgb(137, 151, 166)', informational: 'rgb(229, 173, 95)' };
+const compact = (page: Page, name: string) => page.getByTestId('ws-performance').locator(`[data-metric="${name}"]`);
+const comparisonRow = (page: Page, name: string) => page.getByTestId('ws-compare').locator(`tr[data-metric="${name}"]`).first();
+async function expectMetric(row: ReturnType<typeof compact>, state: keyof typeof COLORS, delta: RegExp) {
+  const outcome = row.locator('.wv-metric-outcome');
+  await expect(outcome).toHaveAttribute('data-state', state);
+  await expect(outcome.locator('.wv-metric-final')).toHaveCSS('color', COLORS[state]);
+  await expect(outcome.locator('.wv-metric-delta')).toHaveCSS('color', COLORS[state]);
+  await expect(outcome.locator('.wv-metric-delta')).toContainText(delta);
+}
+
+test('comparador Gol GTS: ganhos e perdas reais, troca rápida e slider independente', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await newCampaign(page);
+  await openWorkshopWith(page, null);
+  await pick(page, 'exhaust-sport');
+  await expectMetric(compact(page, 'Potência'), 'improvement', /▲ \+2,5 cv/);
+  await expectMetric(compact(page, 'Torque'), 'improvement', /▲ \+1 N·m/);
+  await expectMetric(compact(page, 'Massa'), 'unchanged', /– 0 kg/);
+  const performance = page.getByTestId('ws-performance');
+  await expect(performance.locator('progress, meter, [role="progressbar"], input[type="range"]')).toHaveCount(0);
+  const shot = async (name: string) => {
+    await performance.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${OUT}/comparator-${name}.png`, animations: 'disabled' });
+  };
+  await shot('01-gol-ganho');
+  await page.getByTestId('ws-mode-external').click();
+  await page.getByTestId('ws-version-slide').click();
+  await expect(page.getByTestId('ws-slider')).toBeVisible();
+
+  await pick(page, 'exhaust-classic-flow');
+  await buy(page);
+  await expect(page.getByTestId('ws-part-exhaust-classic-flow')).toHaveAttribute('data-state', 'installed');
+  await expectMetric(compact(page, 'Potência'), 'regression', /▼ −2,8 cv/);
+  await pick(page, 'exhaust-sport');
+  await expectMetric(compact(page, 'Potência'), 'regression', /▼ −0,3 cv/);
+  await shot('02-gol-perda');
+  await pick(page, 'stock:exhaust');
+  await expectMetric(compact(page, 'Torque'), 'regression', /▼ −1 N·m/);
+  await details(page);
+  await expectMetric(comparisonRow(page, '402 m (estimativa)'), 'regression', /▲ \+0,11 s/);
+  await closeDetails(page);
+  await pick(page, 'exhaust-sport');
+  await mode(page, 'm.workshopView.select(null)');
+  await expectMetric(compact(page, 'Potência'), 'unchanged', /– 0,0 cv/);
+
+  await page.getByTestId('ws-visual').evaluate((element) => { element.dataset.identity = 'same'; });
+  await mode(page, `['exhaust-sport', 'exhaust-classic-flow', 'exhaust-sport', 'turbine-small'].forEach(part => m.workshopView.select(part))`);
+  await expect(page.getByTestId('ws-visual')).toHaveAttribute('data-identity', 'same');
+  await expect(page.getByTestId('ws-version-with')).toContainText('Com a peça e o que falta');
+  await page.getByTestId('ws-search-panel').locator('summary').click();
+  await page.getByTestId('ws-filter-incompatible').click();
+  await pick(page, 'factory-turbo-bmw-n20-s1');
+  await expect(performance.getByTestId('ws-performance-reason')).toBeVisible();
+  await expect(compact(page, 'Potência').locator('.wv-metric-final')).toHaveText('—');
+  await expect(performance.locator('.wv-metric-delta')).toHaveCount(0);
+});
+
+test('comparador BMW 320i: turbina de fábrica mostra potência, pressão neutra e peso', async ({ page }) => {
+  await newCampaign(page);
+  await openWorkshopWith(page, 'bmw-320i-f30-2014');
+  await pick(page, 'factory-turbo-bmw-n20-s1');
+  await expectMetric(compact(page, 'Potência'), 'improvement', /▲ \+0,9 cv/);
+  await expectMetric(compact(page, 'Pressão máxima'), 'unchanged', /– 0 bar/);
+  await expectMetric(compact(page, 'Torque'), 'unchanged', /– 0 N·m/);
+  await page.getByTestId('ws-performance').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${OUT}/comparator-06-bmw.png`, animations: 'disabled' });
+});
+
+test('comparador GT-R: alívio de peso e aceleração estimada pelo mesmo teste de pista', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await newCampaign(page);
+  await openWorkshopWith(page, 'nissan-gtr-r35-2015');
+  await pick(page, 'weight-medium');
+  await expectMetric(compact(page, 'Massa'), 'improvement', /▼ −48 kg/);
+  await expectMetric(compact(page, 'Potência'), 'unchanged', /– 0,0 cv/);
+  await page.getByTestId('ws-mode-external').click();
+  await page.getByTestId('ws-performance').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${OUT}/comparator-03-gtr-peso.png`, animations: 'disabled' });
+  await details(page);
+  const acceleration = comparisonRow(page, '0–100 km/h (estimativa)');
+  await expectMetric(acceleration, 'improvement', /▼ −0,05 s/);
+  await expectMetric(comparisonRow(page, '402 m (estimativa)'), 'improvement', /▼ −0,08 s/);
+  await expect(comparisonRow(page, '100–200 km/h (estimativa)').locator('.wv-metric-final')).toContainText(/\d,\d{2} s/);
+  await expect(comparisonRow(page, 'Velocidade final em 402 m (estimativa)')).toContainText('km/h');
+  await acceleration.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${OUT}/comparator-04-gtr-aceleracao.png`, animations: 'disabled' });
+});
+
 test('V31-V36 comprar e instalar passa pelo controlador: créditos, estado, animação e erro sem sucesso falso', async ({ page }) => {
   await newCampaign(page);
   await openWorkshopWith(page, null, 5_000);
