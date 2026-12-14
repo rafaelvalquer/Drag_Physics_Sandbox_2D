@@ -73,7 +73,7 @@ function tabLabelOf(category: PartPreview['category']): string {
 function stockDetail(m: InspectorModel, cmp: ComparisonView): HTMLElement {
   const p = m.preview;
   const inSlot = !p.installed;
-  cmp.render(p.before, p.after, 'Original');
+  if (inSlot) cmp.render(p.before, p.after, 'Original', { slot: p.category, base: m.snapshot.baseCar });
   return h('div', { class: 'ws-detail wv-detail', 'data-testid': 'ws-detail', 'data-state': p.state },
     h('div', { class: 'wv-cat' }, tabLabelOf(p.category)),
     h('h3', {}, m.stockLabel ?? `${CATEGORY_LABEL[p.category]} original`),
@@ -93,7 +93,8 @@ function partDetail(m: InspectorModel, a: InspectorActions, cmp: ComparisonView)
   const visual = resolvePartVisual(part as unknown as { category: PartDef['category'] } & Record<string, unknown>);
   // with a substitute plan the red "incompatible" line is replaced by the explanation in the checklist
   const hideIncompatible = !!p.plan?.substitutes && !p.after.ok;
-  if (!hideIncompatible) cmp.render(p.before, p.after, p.installed ? 'Sem a peça' : p.state === 'preview-pending' ? 'Com a peça e o que falta' : L.versionWith, { removing: p.installed });
+  if (!hideIncompatible) cmp.render(p.before, p.after, p.installed ? 'Sem a peça' : p.state === 'preview-pending' ? 'Com a peça e o que falta' : L.versionWith,
+    { removing: p.installed, slot: p.category, base: m.snapshot.baseCar });
   const reqs = eligibility?.requirements ?? [];
   const unlock = eligibility?.unlock;
   const pc = p.before.ok && p.after.ok ? prosAndCons(p.before, p.after) : { pros: [] as string[], cons: [] as string[] };

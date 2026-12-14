@@ -229,7 +229,7 @@ describe('friendly copy (V31-V37)', () => {
 });
 
 describe('comparison uses the real numbers (V25-V30)', () => {
-  it('rows carry the resolver values; nothing is invented and unchanged rows show no marker', async () => {
+  it('rows carry the resolver values and unchanged rows report a neutral zero', async () => {
     const c = await chevette();
     const p = previewSelection(c.save!, c.activeCar!, 'cam-sport');
     if (!p.before.ok || !p.after.ok) throw new Error('build');
@@ -245,10 +245,11 @@ describe('comparison uses the real numbers (V25-V30)', () => {
       expect(r.source).toBe('estimate');
       expect(r.before).toBe('…');
     }
-    // an exhaust changes no mass: no marker on the weight row
+    // An intake filter changes no mass.
     const q = previewSelection(c.save!, c.activeCar!, 'filter-sport');
     if (!q.before.ok || !q.after.ok) throw new Error('build');
-    expect(comparisonRows(q.before, q.after, null, null).summary.find((r) => r.technical === 'Massa')!.kind).toBeNull();
+    expect(comparisonRows(q.before, q.after, null, null).summary.find((r) => r.technical === 'Massa')!.comparison)
+      .toMatchObject({ delta: 0, state: 'unchanged' });
   });
 
   it('pros and cons are derived from the numbers: a gain is a pro, a loss a con', async () => {
@@ -260,6 +261,6 @@ describe('comparison uses the real numbers (V25-V30)', () => {
     if (d > 0.05) expect(pc.pros.join(' ')).toContain('Mais potência');
     if (d < -0.05) expect(pc.cons.join(' ')).toContain('Menos potência');
     const heavy = prosAndCons({ ...p.before, car: { ...p.before.car, massKg: 900 } } as never, { ...p.after, car: { ...p.after.car, massKg: 910 } } as never);
-    expect(heavy.cons.join(' ')).toContain('Mais pesado: +10,0 kg');
+    expect(heavy.cons.join(' ')).toContain('Mais pesado: +10 kg');
   });
 });

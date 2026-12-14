@@ -1,5 +1,7 @@
 import type { AudioEngine } from '../../audio/core/AudioEngine';
 import { playWorkshopSound, type WorkshopSound } from '../../audio/core/workshopUiSound';
+import { painted } from '../../game/career/RivalBuildFactory';
+import { resolveBuild } from '../../game/career/tuning/BuildResolver';
 import type { InstallPlan } from '../../game/career/tuning/ProjectRequirements';
 import { physicalSlotOf } from '../../game/career/tuning/partProgression';
 import { findPart, type PartCategory } from '../../game/career/tuning/parts';
@@ -175,9 +177,17 @@ export function buildWorkshop(adapter: WorkshopAdapter, host: WorkshopHost, stat
   }
 
   function paintStage() {
-    if (!preview || !snapshot) return;
-    const p = preview;
+    if (!snapshot) return;
     const s = state.value;
+    const p = preview;
+    if (!p) {
+      const current = resolveBuild(snapshot.baseCar, snapshot.installedParts, snapshot.tune, snapshot.buildVersion);
+      const car = current.ok ? painted(current.car, snapshot.paint) : null;
+      stage.show({ beforeCar: car, afterCar: null, mode: s.mode === 'detail' ? 'external' : s.mode, version: 'now',
+        cut: s.cut, zone: null, detail: null, note: '', previewKind: 'none', afterLabel: L.versionWith });
+      paintWorkshopPerformance(performance, current, current);
+      return;
+    }
     const chosen = visual(p.selected);
     const mount = p.beforeCar && engineMountOf(p.beforeCar);
     let note = '';
@@ -286,12 +296,17 @@ export function buildWorkshop(adapter: WorkshopAdapter, host: WorkshopHost, stat
     const sel = state.value.selected;
     const token = ++previewToken;
     preview = null;
-    if (!sel || !snapshot) { paintActions(); return; }
+    if (!sel || !snapshot) {
+      paintStage();
+      paintActions();
+      if (details.open) details.close();
+      return;
+    }
     function apply(p: PartPreview) {
       if (disposed || token !== previewToken) return;
       preview = p;
       paintStage();
-      paintWorkshopPerformance(performance, p);
+      paintWorkshopPerformance(performance, p.before, p.after, p.category, snapshot?.baseCar);
       paintActions();
       if (details.open) paintDetails();
     }

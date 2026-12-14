@@ -151,10 +151,14 @@
 .wv-table td:first-child { text-align: left; color: var(--wv-muted); white-space: normal; }
 .wv-table tr:last-child td { border-bottom: 0; }
 .wv-table tr[data-source='estimate'] td:first-child::after { content: ' ≈'; opacity: 0.6; }
-.ws-compare .delta { font-size: 12px; margin-left: 2px; }
-.ws-compare .delta-up { color: var(--wv-green); }
-.ws-compare .delta-down { color: var(--wv-red); }
-.ws-compare .delta-neutral { color: #8a96a3; }
+.wv-metric-outcome { color: var(--wv-metric-color, inherit); }
+.wv-metric-outcome[data-state='improvement'] { --wv-metric-color: var(--wv-green); }
+.wv-metric-outcome[data-state='regression'] { --wv-metric-color: var(--wv-red); }
+.wv-metric-outcome[data-state='unchanged'] { --wv-metric-color: var(--wv-neutral); }
+.wv-metric-outcome[data-state='informational'] { --wv-metric-color: var(--wv-amber); }
+.wv-metric-delta { display: block; font-size: .72rem; line-height: 1.16; }
+.wv-table .wv-metric-delta { white-space: normal; }
+.wv-metric-status { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 .wv-advanced { margin-top: 8px; }
 .wv-advanced > summary, .wv-tech > summary { cursor: pointer; color: var(--wv-muted); font-size: 12.5px; }
 .wv-compare .wv-note, .wv-compare .hint { color: var(--wv-muted); font-size: 11px; margin-top: 6px; }
@@ -236,6 +240,7 @@
   --wv-amber2: #f4ca94;
   --wv-green: #79d5a2;
   --wv-red: #e47777;
+  --wv-neutral: #8997a6;
   position: relative;
   background: var(--wv-bg);
   border: 1px solid var(--wv-line);
@@ -271,6 +276,13 @@
 .uw-performance .ws-metric, .uw-header .ws-metric { display: flex; flex-direction: column; align-items: center; background: transparent; border: 0; padding-block: 1px; }
 .uw-performance .ws-metric small, .uw-header .ws-metric small { font-size: .68rem; color: var(--wv-muted); letter-spacing: .04em; }
 .uw-performance .ws-metric b, .uw-header .ws-metric b { font-size: .87rem; font-variant-numeric: tabular-nums; }
+.uw-performance .uw-metric-comparison small { margin-bottom: 2px; }
+.wv-metric-line { display: grid; grid-template-columns: auto auto auto; gap: 2px 5px; justify-items: center; font: 650 .79rem var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wv-metric-arrow { color: var(--wv-neutral); }
+.wv-metric-line .wv-metric-outcome { display: contents; }
+.wv-metric-line .wv-metric-final, .wv-metric-line .wv-metric-delta { color: var(--wv-metric-color); }
+.wv-metric-line .wv-metric-delta { grid-column: 1 / -1; }
+.uw-performance-reason { flex-basis: 100%; margin: 0; text-align: center; color: var(--wv-red); font-size: .76rem; }
 .uw-workshop .uw-catalogue { display: grid; gap: 8px; padding: 8px 10px; background: var(--wv-panel); min-width: 0; }
 .uw-slots { display: flex; align-items: center; overflow-x: auto; gap: 5px; min-width: 0; scrollbar-width: thin; }
 .uw-slots button { flex: 0 0 auto; min-height: 30px; padding-inline: 10px; border-radius: 5px; }

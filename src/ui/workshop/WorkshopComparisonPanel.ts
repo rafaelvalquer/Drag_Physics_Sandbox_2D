@@ -1,29 +1,21 @@
 import { findCampaignCar } from '../../data/cars/campaign';
+import type { CarConfig } from '../../data/schema';
 import type { BuildResult } from '../../game/career/tuning/BuildResolver';
 import { compareTorqueBands } from '../../game/career/tuning/breathingModel';
 import { factoryFuelSupply } from '../../game/career/tuning/fuelDelivery';
 import { clear, h } from '../dom';
-import { COMPARE_FRIENDLY, L } from './WorkshopCopy';
-import { friendlyIssue } from './WorkshopCopy';
+import { COMPARE_FRIENDLY, L, friendlyIssue } from './WorkshopCopy';
+import { metricOutcome } from './WorkshopMetricView';
+import { compareBuildRevLimit, compareReading, formatReading, unavailableEstimate, workshopThermalBench,
+  WORKSHOP_METRICS as M, type MetricComparison, type MetricDefinition, type WorkshopEstimate as Estimate } from './WorkshopMetrics';
 
 type Ok = Extract<BuildResult, { ok: true }>;
 
-const fmt = (v: number, d: number): string => v.toFixed(d).replace('.', ',');
-const f1 = (v: number): string => fmt(v, 1);
-const f2 = (v: number | null | undefined): string => (v === null || v === undefined ? '—' : fmt(v, 2));
-const f3 = (v: number | null | undefined): string => (v === null || v === undefined ? '—' : fmt(v, 3));
-
-/** Estimated times of a build (simulated with an ideal driver; never presented as measured). */
-export interface Estimate {
-  t100: number | null;
-  t201: number | null;
-  t402: number | null;
-  t1000: number | null;
-}
 const estimates = new Map<string, Estimate>();
 export const peekEstimate = (b: BuildResult): Estimate | null => (b.ok ? estimates.get(b.key) ?? null : null);
+const ESTIMATE_KEYS = ['t100', 't100to200', 't201', 't402', 'finishSpeed', 'topSpeed', 't1000'] as const;
 
-export type Better = 'higher' | 'lower' | 'neutral';
+type Better = 'higher' | 'lower' | 'neutral';
 export interface CmpRow {
   key: string;
   label: string;
@@ -31,7 +23,8 @@ export interface CmpRow {
   technical: string;
   before: string;
   after: string;
-  kind: 'up' | 'down' | 'neutral' | null;
+  definition?: MetricDefinition;
+  comparison?: MetricComparison;
   /** Numeric values (null when the row is not numeric). */
   a: number | null;
   b: number | null;
@@ -39,13 +32,15 @@ export interface CmpRow {
   source: 'calculated' | 'estimate';
 }
 
-function mark(a: number | undefined, b: number | undefined, better: Better, eps: number): CmpRow['kind'] {
-  if (a === undefined || b === undefined || !Number.isFinite(a) || !Number.isFinite(b) || Math.abs(b - a) <= eps) return null;
-  return better === 'neutral' ? 'neutral' : (b > a) === (better === 'higher') ? 'up' : 'down';
+function reading(definition: MetricDefinition, comparison: MetricComparison, source: CmpRow['source'] = 'calculated', pending = [false, false]): CmpRow {
+  const { label } = definition;
+  return { key: label, label: COMPARE_FRIENDLY[label] ?? label, technical: label, definition, comparison,
+    before: pending[0] ? '…' : formatReading(definition, comparison.before),
+    after: pending[1] ? '…' : formatReading(definition, comparison.after), a: comparison.before, b: comparison.after, source };
 }
 
-function row(label: string, before: string, after: string, a?: number, b?: number, better: Better = 'higher', eps = 1e-6, source: CmpRow['source'] = 'calculated'): CmpRow {
-  return { key: label, label: COMPARE_FRIENDLY[label] ?? label, technical: label, before, after, kind: mark(a, b, better, eps), a: a ?? null, b: b ?? null, source };
+function estimateRows(eb: Estimate | null, ea: Estimate | null): CmpRow[] {
+  return ESTIMATE_KEYS.map((key) => reading(M[key], compareReading(M[key], eb?.[key], ea?.[key]), 'estimate', [!eb, !ea]));
 }
 
 export const workshopTorqueBand = (x: Ok): [number, number] => {
@@ -59,9 +54,9 @@ export const workshopTorqueBand = (x: Ok): [number, number] => {
  * Rows of the before/after comparison. `summary` is what the player reads first (friendly names,
  * real numbers); `advanced` keeps the technical rows of the classic workshop verbatim.
  */
-export function comparisonRows(before: Ok, after: Ok, eb: Estimate | null, ea: Estimate | null): { summary: CmpRow[]; advanced: CmpRow[] } {
-  const torque = (n: number): string => `${f1(n)} N·m`;
-  const ms = (n: number): string => `${f1(n * 1000)} ms`;
+export function comparisonRows(before: Ok, after: Ok, eb: Estimate | null, ea: Estimate | null, slot?: string,
+  base = findCampaignCar(before.car.id)): { summary: CmpRow[]; advanced: CmpRow[] } {
+  const values = (m: MetricDefinition, a: number | null | undefined, b: number | null | undefined) => reading(m, compareReading(m, a, b));
   const rpm = (n: number): string => n.toLocaleString('pt-BR');
   const t0 = before.car.transmission;
   const t1 = after.car.transmission;
@@ -71,52 +66,56 @@ export function comparisonRows(before: Ok, after: Ok, eb: Estimate | null, ea: E
   const fuel1 = after.car.engine.fueling;
   const fuelBase = fuel0 || fuel1 ? findCampaignCar(before.car.id) : undefined;
   const originalFuelRate = fuelBase ? factoryFuelSupply(fuelBase.engine).maxFuelKgS : undefined;
-  const changed = (label: string, a: number | undefined, b: number | undefined, format: (n: number) => string, better: Better): CmpRow | null =>
-    a === undefined || b === undefined || Math.abs(b - a) < 1e-6 ? null : row(label, format(a), format(b), a, b, better);
-  const shown = (e: Estimate | null, v: number | null | undefined): string => (!e ? '…' : v === null || v === undefined ? '—' : `${f2(v)} s`);
-  const time = (label: string, k: keyof Estimate): CmpRow => row(label, shown(eb, eb?.[k]), shown(ea, ea?.[k]), eb?.[k] ?? undefined, ea?.[k] ?? undefined, 'lower', 0.005, 'estimate');
+  const changed = (m: MetricDefinition, a?: number, b?: number): CmpRow | null => {
+    const cmp = compareReading(m, a, b);
+    return cmp.delta === null || cmp.delta === 0 ? null : reading(m, cmp);
+  };
+  const technical = (label: string, unit: string, precision: number, better: Better): MetricDefinition =>
+    ({ label, unit, precision, direction: better === 'neutral' ? 'informational' : better === 'higher' ? 'higher-is-better' : 'lower-is-better' });
+  const scaled = (value: number | undefined, factor: number) => value === undefined ? undefined : value * factor;
+  const celsius = (value: number | undefined) => value === undefined ? undefined : value - 273.15;
+  const estimated = estimateRows(eb, ea);
   const lo = workshopTorqueBand(before);
   const lo2 = workshopTorqueBand(after);
   const bandRows = compareTorqueBands(before.car.engine, after.car.engine)
     .filter(({ beforeNm, afterNm }) => Math.abs(afterNm - beforeNm) >= 0.1)
-    .map(({ fromRpm, toRpm, beforeNm, afterNm }) => row(`Torque médio, ${rpm(fromRpm)}–${rpm(toRpm)} rpm`, torque(beforeNm), torque(afterNm), beforeNm, afterNm));
-  const power = row('Potência', `${f1(before.peakPowerCv)} cv`, `${f1(after.peakPowerCv)} cv`, before.peakPowerCv, after.peakPowerCv, 'higher', 0.05);
-  const nm = row('Torque', torque(before.peakTorqueNm), torque(after.peakTorqueNm), before.peakTorqueNm, after.peakTorqueNm, 'higher', 0.05);
-  const mass = row('Massa', `${f1(before.car.massKg)} kg`, `${f1(after.car.massKg)} kg`, before.car.massKg, after.car.massKg, 'lower', 0.05);
-  const grip = row('Aderência (μ pico)', f2(before.car.tires.muPeak), f2(after.car.tires.muPeak), before.car.tires.muPeak, after.car.tires.muPeak, 'higher', 0.005);
-  const t100 = time('0–100 km/h (estimativa)', 't100');
-  const t201 = time('201 m (estimativa)', 't201');
-  const t402 = time('402 m (estimativa)', 't402');
-  const t1000 = time('1 km (estimativa)', 't1000');
-  const spool = changed('Constante de enchimento do turbo', turbo0?.spoolTimeS, turbo1?.spoolTimeS, ms, 'lower');
-  const summary: CmpRow[] = [power, nm, mass, ...(spool ? [spool] : []), ...(grip.kind ? [grip] : []), t201, t402, t1000];
+    .map(({ fromRpm, toRpm, beforeNm, afterNm }) => values({ ...M.torque, label: `Torque médio, ${rpm(fromRpm)}–${rpm(toRpm)} rpm` }, beforeNm, afterNm));
+  const power = values(M.power, before.peakPowerCv, after.peakPowerCv);
+  const nm = values(M.torque, before.peakTorqueNm, after.peakTorqueNm);
+  const mass = values(M.mass, before.car.massKg, after.car.massKg);
+  const grip = values(M.grip, before.car.tires.muPeak, after.car.tires.muPeak);
+  const boost = turbo0 || turbo1 ? values(M.boost, turbo0?.maxBoostBar ?? 0, turbo1?.maxBoostBar ?? 0) : null;
+  const spool = changed(M.spool, scaled(turbo0?.spoolTimeS, 1000), scaled(turbo1?.spoolTimeS, 1000));
+  const rev = reading(M.rev, compareBuildRevLimit(base, before, after));
+  const thermal = workshopThermalBench(before, after, slot ?? '');
+  const context = [spool, boost, grip.comparison?.delta ? grip : null, rev.comparison?.delta ? rev : null,
+    thermal ? reading(thermal.definition, thermal.comparison) : null].filter((r): r is CmpRow => !!r);
+  const summary: CmpRow[] = [power, nm, mass, ...context, ...estimated];
   const advanced: CmpRow[] = [
     power,
     nm,
     ...bandRows,
-    row('Faixa útil (90 % do torque)', `${lo[0]}–${lo[1]} rpm`, `${lo2[0]}–${lo2[1]} rpm`, lo[1] - lo[0], lo2[1] - lo2[0], 'higher'),
-    row(t0.powershift ? 'Capacidade do câmbio' : 'Embreagem', torque(t0.clutch.maxTorqueNm), torque(t1.clutch.maxTorqueNm), t0.clutch.maxTorqueNm, t1.clutch.maxTorqueNm),
+    { key: 'band', label: 'Faixa útil (90 % do torque)', technical: 'Faixa útil (90 % do torque)',
+      before: `${rpm(lo[0])}–${rpm(lo[1])} rpm`, after: `${rpm(lo2[0])}–${rpm(lo2[1])} rpm`, a: null, b: null, source: 'calculated' },
+    values({ ...M.clutch, label: t0.powershift ? 'Capacidade do câmbio' : M.clutch.label }, t0.clutch.maxTorqueNm, t1.clutch.maxTorqueNm),
     ...[
-      changed('Capacidade dos internos', before.internalTorqueLimitNm, after.internalTorqueLimitNm, torque, 'higher'),
-      changed('Taxa de compressão', before.car.engine.compressionRatio, after.car.engine.compressionRatio, (n) => `${f2(n)}:1`, 'neutral'),
-      changed('Rotação de largada', t0.clutch.launchRpm, t1.clutch.launchRpm, (n) => `${n} rpm`, 'neutral'),
+      changed(technical('Capacidade dos internos', 'N·m', 0, 'higher'), before.internalTorqueLimitNm, after.internalTorqueLimitNm),
+      changed(technical('Taxa de compressão', ':1', 2, 'neutral'), before.car.engine.compressionRatio, after.car.engine.compressionRatio),
+      changed(technical('Rotação de largada', 'rpm', 0, 'neutral'), t0.clutch.launchRpm, t1.clutch.launchRpm),
       spool,
-      changed('Temperatura da carga na pressão-alvo', before.chargeTemperatureAtTargetK, after.chargeTemperatureAtTargetK, (n) => `${f1(n - 273.15)} °C`, 'lower'),
-      changed('Pressão sem atraso por detonação', before.knockFreeBoostBar, after.knockFreeBoostBar, (n) => `${f2(n)} bar`, 'higher'),
-      changed('Fase de torque da troca', t0.powershift?.torquePhaseS, t1.powershift?.torquePhaseS, ms, 'lower'),
-      changed('Travamento do conversor', t0.torqueConverter?.lockup.maxTorqueNm, t1.torqueConverter?.lockup.maxTorqueNm, torque, 'higher'),
-      changed('Acoplamento central AWD', before.car.awd?.centerCouplingNm, after.car.awd?.centerCouplingNm, torque, 'higher'),
-      changed('Eficiência da transmissão', t0.efficiency, t1.efficiency, (n) => `${f1(n * 100)} %`, 'higher'),
-      changed('Vazão de combustível', fuel0?.maxFuelKgS ?? originalFuelRate, fuel1?.maxFuelKgS ?? originalFuelRate, (n) => `${f1(n * 1000)} g/s`, 'higher'),
-      changed('Corte', before.car.engine.revLimitRpm, after.car.engine.revLimitRpm, (n) => `${n} rpm`, 'neutral'),
-      changed('Massa', before.car.massKg, after.car.massKg, (n) => `${f1(n)} kg`, 'lower'),
+      changed(M.charge, celsius(before.chargeTemperatureAtTargetK), celsius(after.chargeTemperatureAtTargetK)),
+      changed(technical('Pressão sem atraso por detonação', 'bar', 2, 'neutral'), before.knockFreeBoostBar, after.knockFreeBoostBar),
+      changed(M.shift, scaled(t0.powershift?.torquePhaseS, 1000), scaled(t1.powershift?.torquePhaseS, 1000)),
+      changed(technical('Travamento do conversor', 'N·m', 0, 'higher'), t0.torqueConverter?.lockup.maxTorqueNm, t1.torqueConverter?.lockup.maxTorqueNm),
+      changed(technical('Acoplamento central AWD', 'N·m', 0, 'higher'), before.car.awd?.centerCouplingNm, after.car.awd?.centerCouplingNm),
+      changed(technical('Eficiência da transmissão', '%', 1, 'higher'), scaled(t0.efficiency, 100), scaled(t1.efficiency, 100)),
+      changed(technical('Vazão de combustível', 'g/s', 1, 'higher'), scaled(fuel0?.maxFuelKgS ?? originalFuelRate, 1000), scaled(fuel1?.maxFuelKgS ?? originalFuelRate, 1000)),
+      rev,
+      mass.comparison?.delta ? mass : null,
     ].filter((r): r is CmpRow => r !== null),
     grip,
-    row('Relação final', f3(before.car.transmission.finalDrive), f3(after.car.transmission.finalDrive), before.car.transmission.finalDrive, after.car.transmission.finalDrive, 'neutral', 0.0005),
-    t100,
-    t201,
-    t402,
-    t1000,
+    values(M.finalDrive, t0.finalDrive, t1.finalDrive),
+    ...estimated,
   ];
   return { summary, advanced };
 }
@@ -125,33 +124,32 @@ export function comparisonRows(before: Ok, after: Ok, eb: Estimate | null, ea: E
 export function prosAndCons(before: Ok, after: Ok): { pros: string[]; cons: string[] } {
   const pros: string[] = [];
   const cons: string[] = [];
-  const d = (a: number, b: number): number => b - a;
-  const add = (delta: number, eps: number, up: string, down: string): void => {
-    if (delta > eps) pros.push(up);
-    else if (delta < -eps) cons.push(down);
+  const add = (m: MetricDefinition, a: number, b: number, up: string, down: string, numeric = true): void => {
+    const comparison = compareReading(m, a, b);
+    const suffix = numeric ? `: ${formatReading(m, comparison.delta, true)}` : '';
+    if (comparison.state === 'improvement') pros.push(up + suffix);
+    else if (comparison.state === 'regression') cons.push(down + suffix);
   };
-  const dp = d(before.peakPowerCv, after.peakPowerCv);
-  add(dp, 0.05, `Mais potência: +${f1(dp)} cv`, `Menos potência: ${f1(dp)} cv`);
-  const dt = d(before.peakTorqueNm, after.peakTorqueNm);
-  add(dt, 0.05, `Mais força do motor: +${f1(dt)} N·m`, `Menos força do motor: ${f1(dt)} N·m`);
-  const dm = d(before.car.massKg, after.car.massKg);
-  add(-dm, 0.05, `Mais leve: ${f1(dm)} kg`, `Mais pesado: +${f1(dm)} kg`);
-  const dg = d(before.car.tires.muPeak, after.car.tires.muPeak);
-  add(dg, 0.005, `Mais aderência: ${f2(before.car.tires.muPeak)} → ${f2(after.car.tires.muPeak)}`, `Menos aderência: ${f2(before.car.tires.muPeak)} → ${f2(after.car.tires.muPeak)}`);
+  add(M.power, before.peakPowerCv, after.peakPowerCv, 'Mais potência', 'Menos potência');
+  add(M.torque, before.peakTorqueNm, after.peakTorqueNm, 'Mais força do motor', 'Menos força do motor');
+  add(M.mass, before.car.massKg, after.car.massKg, 'Mais leve', 'Mais pesado');
+  add(M.grip, before.car.tires.muPeak, after.car.tires.muPeak, 'Mais aderência', 'Menos aderência');
   const s0 = before.car.engine.turbo?.spoolTimeS;
   const s1 = after.car.engine.turbo?.spoolTimeS;
-  if (s0 !== undefined && s1 !== undefined) add(s0 - s1, 1e-4, 'A turbina responde mais rápido', 'A turbina demora mais para responder');
-  const dc = d(before.car.transmission.clutch.maxTorqueNm, after.car.transmission.clutch.maxTorqueNm);
-  add(dc, 0.5, 'Embreagem aguenta mais força', 'Embreagem aguenta menos força');
+  if (s0 !== undefined && s1 !== undefined) add(M.spool, s0 * 1000, s1 * 1000, 'A turbina responde mais rápido', 'A turbina demora mais para responder', false);
+  add(M.clutch, before.car.transmission.clutch.maxTorqueNm, after.car.transmission.clutch.maxTorqueNm,
+    'Embreagem aguenta mais força', 'Embreagem aguenta menos força', false);
   return { pros, cons };
 }
 
 export interface ComparisonView {
   root: HTMLElement;
-  render(before: BuildResult, after: BuildResult, afterLabel: string, opts?: { removing?: boolean }): void;
+  render(before: BuildResult, after: BuildResult, afterLabel: string, opts?: ComparisonOptions): void;
   dispose(): void;
   cancel(): void;
 }
+
+interface ComparisonOptions { removing?: boolean; slot?: string; base?: CarConfig }
 
 /** The comparison block (testid `ws-compare`): friendly summary + collapsible advanced details. */
 export function buildComparison(): ComparisonView {
@@ -163,35 +161,30 @@ export function buildComparison(): ComparisonView {
     worker?.terminate();
     worker = undefined;
   };
-  const cell = (r: CmpRow, text: string, isAfter: boolean): HTMLElement => {
-    const td = h('td', {}, text);
-    if (isAfter && r.kind) {
-      const m = r.kind === 'up' ? '▲' : r.kind === 'down' ? '▼' : '◆';
-      const aria = r.kind === 'up' ? 'melhora' : r.kind === 'down' ? 'piora' : 'muda';
-      td.append(h('span', { class: `delta delta-${r.kind}`, 'data-testid': `delta-${r.kind}`, 'aria-label': aria, title: aria }, ` ${m}`));
-    }
-    return td;
-  };
+  const cells = (r: CmpRow): HTMLElement[] => [
+    h('td', {}, r.before), h('td', {}, r.definition && r.comparison ? metricOutcome(r.definition, r.comparison, r.after) : r.after),
+  ];
   const table = (rows: CmpRow[], afterLabel: string, technical: boolean): HTMLElement =>
     h('table', { class: 'results wv-table' },
       h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, L.versionNow), h('th', {}, afterLabel))),
-      h('tbody', {}, rows.map((r) => h('tr', { 'data-source': r.source }, h('td', {}, technical ? r.technical : r.label), cell(r, r.before, false), cell(r, r.after, true)))));
-  const paint = (before: BuildResult, after: BuildResult, afterLabel: string, removing: boolean): void => {
+      h('tbody', {}, rows.map((r) => h('tr', { 'data-source': r.source, 'data-metric': r.key },
+        h('td', {}, technical ? r.technical : r.label), cells(r)))));
+  const paint = (before: BuildResult, after: BuildResult, afterLabel: string, opts: ComparisonOptions): void => {
     clear(host);
-    if (!before.ok) return;
-    if (!after.ok) {
-      const f = after.errors.map((e) => friendlyIssue(e));
+    if (!before.ok || !after.ok) {
+      const errors = !before.ok ? before.errors : !after.ok ? after.errors : [];
+      const f = errors.map(friendlyIssue);
       host.append(
         h('div', { class: 'error wv-error', 'data-testid': 'ws-incompatible' },
-          removing ? 'Não dá para remover esta peça: outras peças dependem dela.' : L.needsAdjust + '.',
+          opts.removing ? 'Não dá para remover esta peça: outras peças dependem dela.' : L.needsAdjust + '.',
           h('ul', {}, f.map((x) => h('li', {}, x.friendly))),
-          h('details', {}, h('summary', {}, L.technical), h('p', {}, `${removing ? '' : 'Incompatível: '}${after.errors.join('; ')}`))),
+          h('details', {}, h('summary', {}, L.technical), h('p', {}, `${opts.removing ? '' : 'Incompatível: '}${errors.join('; ')}`))),
       );
       return;
     }
     const eb = peekEstimate(before);
     const ea = peekEstimate(after);
-    const { summary, advanced } = comparisonRows(before, after, eb, ea);
+    const { summary, advanced } = comparisonRows(before, after, eb, ea, opts.slot, opts.base);
     const details = h('details', { class: 'wv-advanced', 'data-testid': 'ws-advanced', open: openAdvanced }, h('summary', {}, L.advanced), table(advanced, afterLabel, true)) as HTMLDetailsElement;
     details.addEventListener('toggle', () => {
       openAdvanced = details.open;
@@ -208,9 +201,17 @@ export function buildComparison(): ComparisonView {
         if (eb) estimates.set(before.key, eb);
         if (ea) estimates.set(after.key, ea);
         for (const [key, value] of values) estimates.set(key, value);
-        if (!disposed && host.isConnected) paint(before, after, afterLabel, removing);
+        if (!disposed && host.isConnected) {
+          for (const row of estimateRows(peekEstimate(before), peekEstimate(after))) {
+            for (const tr of host.querySelectorAll<HTMLTableRowElement>(`tr[data-metric="${CSS.escape(row.key)}"]`)) {
+              tr.cells[1]?.remove();
+              tr.cells[1]?.remove();
+              tr.append(...cells(row));
+            }
+          }
+        }
       };
-      const fail = () => finish(subjects.map(({ key }) => [key, { t100: null, t201: null, t402: null, t1000: null }]));
+      const fail = () => finish(subjects.map(({ key }) => [key, unavailableEstimate]));
       try {
         const job = worker = new Worker(new URL('./WorkshopEstimateWorker.ts', import.meta.url), { type: 'module' });
         job.onmessage = (event: MessageEvent<[string, Estimate][]>) => {
@@ -232,9 +233,9 @@ export function buildComparison(): ComparisonView {
   };
   return {
     root: host,
-    render(before, after, afterLabel, opts) {
+    render(before, after, afterLabel, opts = {}) {
       cancel();
-      paint(before, after, afterLabel, !!opts?.removing);
+      paint(before, after, afterLabel, opts);
     },
     cancel,
     dispose() {
