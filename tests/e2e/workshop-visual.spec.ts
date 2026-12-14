@@ -320,7 +320,9 @@ test('V31-V36 comprar e instalar passa pelo controlador: créditos, estado, anim
 test('V37-V39 busca e filtros instantâneos, sem esconder a peça escolhida', async ({ page }) => {
   await newCampaign(page);
   await openWorkshopWith(page, null);
+  await expect(page.getByTestId('ws-filter-compatible')).toBeHidden();
   await page.getByTestId('ws-search-panel').locator('summary').click();
+  await expect(page.getByTestId('ws-filter-compatible')).toBeVisible();
   await page.getByTestId('ws-search').fill('turbina');
   await expect(page.getByTestId('ws-part-turbo-basic')).toBeVisible();
   await expect(page.getByTestId('ws-part-cam-sport')).toHaveCount(0);

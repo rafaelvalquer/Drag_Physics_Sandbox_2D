@@ -102,7 +102,7 @@ test('track conditions, on-screen buttons, HUD run info and persistent settings'
   await expect(page.getByTestId('touch-controls')).toBeVisible();
 
   // track conditions: invalid value rejected in Portuguese, valid value applied live
-  await page.locator('details.fold > summary').click();
+  await page.getByText('Condições da pista', { exact: true }).click();
   const grip = page.locator('[data-track=surfaceGrip]');
   await grip.fill('3');
   await grip.dispatchEvent('change');

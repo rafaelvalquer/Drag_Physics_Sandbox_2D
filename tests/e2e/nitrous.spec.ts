@@ -78,7 +78,10 @@ test('Dyno Lab: a aba Nitro regula o kit, mede o rascunho e aplica; a oficina sÃ
   await expect.poll(() => mode<string[]>(page, 'm.controller.activeCar.installedParts')).toContain('nitrous-street');
 
   // the Workshop no longer has the sliders, only the way to the Dyno Lab
-  await mode(page, `(m.workshopState.patch({ selected: 'nitrous-street', tab: 'nitrous' }), m.show('workshop'))`);
+  await page.getByTestId('nav-workshop').click();
+  await page.getByTestId('ws-tab-nitrous').click();
+  await page.getByTestId('ws-part-nitrous-street').click();
+  await page.getByTestId('ws-details-toggle').click();
   await expect(page.getByTestId('nitro-dyno-hint')).toBeVisible();
   await expect(page.getByTestId('nitro-flow')).toHaveCount(0);
   await page.getByTestId('nitro-open-dyno').click();

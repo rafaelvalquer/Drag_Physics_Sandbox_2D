@@ -35,15 +35,27 @@ async function startCampaign(page: Page): Promise<void> {
 async function noClipping(page: Page): Promise<void> {
   const r = await page.evaluate(() => {
     const root = document.querySelector<HTMLElement>('.career')!;
-    const vw = root.clientWidth;
+    const viewport = root.getBoundingClientRect();
     const bad = [...root.querySelectorAll<HTMLElement>('button')]
       .filter((b) => b.offsetParent !== null && !b.closest('.gx-fleet'))
-      .map((b) => b.getBoundingClientRect())
-      .filter((b) => b.left < -1 || b.right > vw + 1).length;
+      .filter((button) => {
+        const bounds = button.getBoundingClientRect();
+        if (bounds.left >= viewport.left - 1 && bounds.right <= viewport.right + 1) return false;
+        // A workshop control outside the visible region must be reachable within a contained scrollport.
+        for (let parent = button.parentElement; parent && parent !== root; parent = parent.parentElement) {
+          if (parent.scrollWidth <= parent.clientWidth || !['auto', 'scroll'].includes(getComputedStyle(parent).overflowX)) continue;
+          const scrollport = parent.getBoundingClientRect();
+          const contentLeft = scrollport.left + parent.clientLeft;
+          const relativeLeft = bounds.left - contentLeft + parent.scrollLeft;
+          const reachable = relativeLeft >= -1 && relativeLeft + bounds.width <= parent.scrollWidth + 1 && bounds.width <= parent.clientWidth + 1;
+          return !reachable || scrollport.left < viewport.left - 1 || scrollport.right > viewport.right + 1;
+        }
+        return true;
+      }).map((button) => button.dataset.testid ?? button.textContent?.trim());
     return { scroll: root.scrollWidth - root.clientWidth, bad };
   });
   expect(r.scroll).toBeLessThanOrEqual(1);
-  expect(r.bad).toBe(0);
+  expect(r.bad).toEqual([]);
 }
 
 async function shots(page: Page, name: string): Promise<void> {
