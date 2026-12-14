@@ -50,12 +50,15 @@ function inspect(car: CarConfig) {
   for (const id of unlocked) errors.push(`${car.id} desbloqueia peça fora do catálogo: ${id}`);
 
   const family = familyOf(car);
-  const drivetrain = compatible.filter((part) => drivetrainSlots.has(physicalSlotOf(part))).map((part) => ({
-    id: part.id, name: part.name, slot: physicalSlotOf(part),
-    stage: progressionOf(part, family, car.id)?.tier ?? 1,
-  }));
+  const drivetrain = compatible.filter((part) => drivetrainSlots.has(physicalSlotOf(part))).map((part) => {
+    const progression = progressionOf(part, family, car.id);
+    return {
+      id: part.id, name: part.name, slot: physicalSlotOf(part),
+      series: progression?.group ?? null, stage: progression?.tier ?? null,
+    };
+  });
   return {
-    id: car.id, name: car.name, family: car.engine.family ?? car.engine.id,
+    id: car.id, name: car.name, family: car.engine.family ?? car.engine.id, engineArchitecture: car.engine.architecture,
     induction: car.engine.induction, drive: car.drivenAxle, transmission: transmissionKindOf(car),
     treeVersion: tree.version, nodes: tree.nodes, drivetrain,
   };
@@ -74,7 +77,7 @@ const drivetrainLines = [
   'A preparação dos automáticos altera o controle de troca e preserva o hardware de transmissão no resolver.',
   'A tração integral usa acoplamento central e distribuição de torque. O modelo 2D não possui diferenciais laterais independentes por eixo.',
   'As opções individuais por veículo estão disponíveis no [inventário de compatibilidade](parts-architecture.json).',
-  '', '| Veículo | Família | Aspiração | Transmissão | Tração | Slots e estágios |', '| --- | --- | --- | --- | --- | --- |',
+  '', '| Veículo | Família | Motor | Aspiração | Transmissão | Tração | Slots e estágios |', '| --- | --- | --- | --- | --- | --- | --- |',
 ];
 for (const row of rows) {
   const branches = new Set(row.nodes.filter((node) => node.id !== 'original').map((node) => node.branchId));
@@ -82,11 +85,13 @@ for (const row of rows) {
   const total = row.nodes.reduce((n, node) => n + node.costPP, 0);
   treeLines.push(`| ${row.name} | ${row.family} | ${row.treeVersion} | ${branches.size} | ${row.nodes.length} | ${numParts} | ${total} |`);
   const slots = [...drivetrainSlots].flatMap((slot) => {
-    const stages = [...new Set(row.drivetrain.filter((part) => part.slot === slot).map((part) => part.stage))].sort((a, b) => a - b);
+    const parts = row.drivetrain.filter((part) => part.slot === slot);
+    if (!parts.length) return [];
+    const stages = [...new Set(parts.flatMap((part) => part.stage ?? []))].sort((a, b) => a - b);
     const label = slot === 'gearbox' ? 'Câmbio automático / dupla embreagem' : CATEGORY_LABEL[slot];
-    return stages.length ? [`${label} (${stages.join('/')})`] : [];
+    return [stages.length ? `${label} (${stages.join('/')})` : label];
   });
-  drivetrainLines.push(`| ${row.name} | ${row.family} | ${row.induction} | ${row.transmission} | ${row.drive} | ${slots.join(' · ')} |`);
+  drivetrainLines.push(`| ${row.name} | ${row.family} | ${row.engineArchitecture} | ${row.induction} | ${row.transmission} | ${row.drive} | ${slots.join(' · ')} |`);
 }
 
 mkdirSync(output, { recursive: true });
